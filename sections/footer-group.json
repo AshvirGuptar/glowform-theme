@@ -24,7 +24,7 @@
     "disclaimer": {
       "type": "gf-disclaimer",
       "settings": {
-        "disclaimer": "✦ These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.",
+        "disclaimer": "",
         "company": "GlowForm Inc",
         "address": "10900 NE 8th St, Bellevue, WA 98004",
         "email": "info@glowform.store"

@@ -13,19 +13,19 @@
 
 {% schema %}
 {
-  "name": "GF Disclaimer",
+  "name": "GF Company info",
   "enabled_on": { "groups": ["footer"] },
   "settings": [
     {
       "type": "textarea",
       "id": "disclaimer",
-      "label": "FDA disclaimer",
-      "default": "✦ These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease."
+      "label": "Disclaimer (optional)",
+      "info": "Leave blank to hide. The FDA statement is printed on the product label."
     },
     { "type": "text", "id": "company", "label": "Company", "default": "GlowForm Inc" },
     { "type": "text", "id": "address", "label": "Address", "default": "10900 NE 8th St, Bellevue, WA 98004" },
     { "type": "text", "id": "email", "label": "Email", "default": "info@glowform.store" }
   ],
-  "presets": [{ "name": "GF Disclaimer" }]
+  "presets": [{ "name": "GF Company info" }]
 }
 {% endschema %}

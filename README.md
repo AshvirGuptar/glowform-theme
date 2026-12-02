@@ -42,7 +42,7 @@ section is designed to get a shopper to **Add to Cart** in as few clicks as poss
 | Learn (latest blog posts) | `sections/gf-learn.liquid` | `#learn` |
 | FAQ | `sections/gf-faq.liquid` | `#faq` |
 | Guarantee call to action | `sections/gf-cta.liquid` | |
-| FDA disclaimer + company info | `sections/gf-disclaimer.liquid` | |
+| Company info (optional disclaimer line) | `sections/gf-disclaimer.liquid` | |
 
 Shared pieces: `snippets/gf-offers.liquid` (purchase options), `snippets/gf-add-form.liquid`
 (one-click add to cart), `assets/gf-base.css` (styles) and `assets/gf.js` (buy box, sticky bar,

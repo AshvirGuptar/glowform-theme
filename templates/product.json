@@ -73,7 +73,10 @@
         "guarantee_title": "60 Day Skin-Safe Guarantee",
         "guarantee_text": "If you don't love it, we'll refund every penny.",
         "show_sticky": true,
-        "sticky_label": "Add to Cart"
+        "sticky_label": "Add to Cart",
+        "sticky_visual": "icon",
+        "sticky_status": "Restocked",
+        "sticky_show_qty": false
       }
     },
     "badges": {

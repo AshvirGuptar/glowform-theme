@@ -207,7 +207,7 @@
           entries.forEach((entry) => (entry.isIntersecting ? blockers.add(entry.target) : blockers.delete(entry.target)));
           render();
         },
-        { rootMargin: '0px 0px -25% 0px' }
+        { rootMargin: '-20% 0px -25% 0px' }
       );
       document.querySelectorAll('[data-gf-hide-sticky]').forEach((el) => blockerObserver.observe(el));
       window.addEventListener('scroll', render, { passive: true });

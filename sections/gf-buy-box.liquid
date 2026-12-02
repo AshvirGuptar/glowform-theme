@@ -333,33 +333,45 @@
 
     {%- comment -%} Sticky add-to-cart (synced with the selection above) {%- endcomment -%}
     {%- if section.settings.show_sticky -%}
-      <div class="gf-sticky" data-gf-sticky inert>
-        <div class="gf-sticky__thumb">
-          {%- if gf_product.featured_media != blank -%}
-            {{
-              gf_product.featured_media.preview_image
-              | image_url: width: 160
-              | image_tag: loading: 'lazy', alt: '', widths: '80, 160', sizes: '64px'
-            }}
-          {%- else -%}
-            <img src="{{ 'gf-tub-front.webp' | asset_url }}" width="160" height="160" loading="lazy" alt="">
-          {%- endif -%}
-        </div>
-        <div style="min-width:0">
+      <div class="gf-sticky" data-gf-sticky inert role="region" aria-label="Quick add to cart">
+        {%- if section.settings.sticky_visual == 'icon' -%}
+          <div class="gf-sticky__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z" fill="currentColor"/></svg>
+          </div>
+        {%- else -%}
+          <div class="gf-sticky__thumb">
+            {%- if gf_product.featured_media != blank -%}
+              {{
+                gf_product.featured_media.preview_image
+                | image_url: width: 160
+                | image_tag: loading: 'lazy', alt: '', widths: '80, 160', sizes: '64px'
+              }}
+            {%- else -%}
+              <img src="{{ 'gf-tub-front.webp' | asset_url }}" width="160" height="160" loading="lazy" alt="">
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+        <div class="gf-sticky__text">
           <p class="gf-sticky__title">{{ gf_product.title | escape }}</p>
           <p class="gf-sticky__meta">
             <strong data-gf-price>{{ start_price | money }}</strong>
             <s data-gf-compare {% unless start_compare > start_price %}hidden{% endunless %}>
               {%- if start_compare > start_price %}{{ start_compare | money }}{% endif -%}
             </s>
-            · <span data-gf-offer-title>{{ start_title }}</span> · Qty <span data-gf-qty-display>1</span>
+            <span class="gf-sticky__detail">
+              · <span data-gf-offer-title>{{ start_title }}</span>
+              {%- if section.settings.sticky_status != blank %} · {{ section.settings.sticky_status | escape }}{% endif -%}
+              {%- if section.settings.sticky_show_qty %} · Qty <span data-gf-qty-display>1</span>{% endif -%}
+            </span>
           </p>
         </div>
-        <div class="gf-qty gf-qty--sm">
-          <button type="button" data-gf-qty="-1" aria-label="{{ 'products.product.quantity.decrease' | t: product: gf_product.title | escape }}">&minus;</button>
-          <span data-gf-qty-display style="min-width:2.4rem;text-align:center;font-weight:600">1</span>
-          <button type="button" data-gf-qty="1" aria-label="{{ 'products.product.quantity.increase' | t: product: gf_product.title | escape }}">+</button>
-        </div>
+        {%- if section.settings.sticky_show_qty -%}
+          <div class="gf-qty gf-qty--sm">
+            <button type="button" data-gf-qty="-1" aria-label="{{ 'products.product.quantity.decrease' | t: product: gf_product.title | escape }}">&minus;</button>
+            <span data-gf-qty-display style="min-width:2.4rem;text-align:center;font-weight:600">1</span>
+            <button type="button" data-gf-qty="1" aria-label="{{ 'products.product.quantity.increase' | t: product: gf_product.title | escape }}">+</button>
+          </div>
+        {%- endif -%}
         <button type="submit" form="{{ form_id }}" class="gf-btn" data-gf-sticky-submit>
           <span>{{ section.settings.sticky_label | escape }}</span>
           {%- render 'gf-icon', name: 'arrow' -%}
@@ -444,6 +456,29 @@
       "id": "sticky_label",
       "label": "Sticky bar button label",
       "default": "Add to Cart"
+    },
+    {
+      "type": "select",
+      "id": "sticky_visual",
+      "label": "Sticky bar image",
+      "options": [
+        { "value": "icon", "label": "Sparkle icon" },
+        { "value": "product", "label": "Product photo" }
+      ],
+      "default": "icon"
+    },
+    {
+      "type": "text",
+      "id": "sticky_status",
+      "label": "Sticky bar status text",
+      "info": "Shown after the plan name, e.g. \"Restocked\". Leave blank to hide.",
+      "default": "Restocked"
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky_show_qty",
+      "label": "Show quantity in sticky bar",
+      "default": false
     }
   ],
   "blocks": [

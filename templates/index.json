@@ -239,7 +239,7 @@
           "type": "accordion",
           "settings": {
             "title": "Shipping & guarantee",
-            "content": "<p>Free US shipping on orders over $100, and always free on Subscribe &amp; Save. Subscriptions ship every 30 days; skip, pause or cancel anytime from your account.</p><p><strong>60 Day Skin-Safe Guarantee:</strong> if you don't love it, we'll refund every penny. Returns are accepted within 60 days as long as the product seal is undamaged.</p>"
+            "content": "<p>Free US shipping on orders over $100, and always free on Subscribe &amp; Save. Subscriptions ship every 30 days; skip, pause or cancel anytime from your account.</p><p><strong>60 Day Skin-Safe Guarantee:</strong> if you don't love it, we'll refund every penny. Returns are accepted within 60 days of delivery, opened or unopened.</p>"
           }
         },
         "icon_1": {
@@ -305,7 +305,8 @@
         "sticky_label": "Add to Cart",
         "sticky_visual": "icon",
         "sticky_status": "Restocked",
-        "sticky_show_qty": false
+        "sticky_show_qty": false,
+        "frequency_label": "Deliver every"
       }
     },
     "learn": {
@@ -316,8 +317,8 @@
           "settings": {
             "title": "The gut-skin axis",
             "text": "<p>Your gut and your skin talk constantly. GlowForm adds apple pectin, a prebiotic fiber, so your protein shake supports your gut too.</p>",
-            "link": "",
-            "link_label": "Learn more"
+            "link": "/pages/learn",
+            "link_label": "Read the guide"
           }
         },
         "card_2": {
@@ -325,8 +326,8 @@
           "settings": {
             "title": "Why dairy and breakouts keep showing up together",
             "text": "<p>Dairy proteins (whey and casein) are among the most commonly cited dietary triggers for hormonal acne. Plant protein skips the dairy spike entirely.</p>",
-            "link": "",
-            "link_label": "Learn more"
+            "link": "/pages/learn",
+            "link_label": "Read the guide"
           }
         },
         "card_3": {
@@ -334,8 +335,8 @@
           "settings": {
             "title": "Complete protein, no compromise",
             "text": "<p>Fava bean isolate + YESTEIN™ fermented yeast deliver all 9 essential amino acids, 21g per serving, so you can recover and grow without whey.</p>",
-            "link": "",
-            "link_label": "Learn more"
+            "link": "/pages/learn",
+            "link_label": "Read the guide"
           }
         }
       },

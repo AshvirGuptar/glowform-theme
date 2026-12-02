@@ -1,0 +1,145 @@
+{
+  "sections": {
+    "article": {
+      "type": "gf-article",
+      "blocks": {
+        "callout_1": {
+          "type": "callout",
+          "settings": {
+            "heading": "The short answer",
+            "text": "<p>Whey protein concentrate and isolate are dairy-derived. Dairy is one of the most consistently cited dietary triggers for hormonal and cystic acne in adults. If you've broken out after starting a whey shake, you're not imagining it.</p>"
+          }
+        },
+        "heading_2": {
+          "type": "heading",
+          "settings": {
+            "text": "Why dairy whey can trigger acne"
+          }
+        },
+        "text_3": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Whey is rich in branched-chain amino acids that spike insulin and IGF-1 (insulin-like growth factor). Elevated IGF-1 increases sebum production, stimulates androgens, and clogs pores, the same cascade behind hormonal acne. Casein, the other dairy protein, follows a similar pattern.</p><p>On top of that, dairy disrupts the gut microbiome for many adults. That matters because of the gut-skin axis: inflammation in the gut shows up on the face within weeks.</p>"
+          }
+        },
+        "image_4": {
+          "type": "image",
+          "settings": {
+            "fallback": "gf-real-kitchen.webp",
+            "alt": "A tub of GlowForm Skin-Safe Protein on a kitchen counter",
+            "caption": "No whey, no dairy: GlowForm is built on fava bean and fermented yeast protein."
+          }
+        },
+        "heading_5": {
+          "type": "heading",
+          "settings": {
+            "text": "The gut-skin axis, briefly"
+          }
+        },
+        "text_6": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Your gut lining, microbiome, and immune system are in constant conversation with your skin. When you eat foods that inflame the gut, that inflammation shows up systemically, including as redness, breakouts, and slower healing. Supporting the gut with prebiotics (like apple pectin) and removing common triggers (dairy, refined sugars, artificial sweeteners) is the highest-leverage thing you can do for clearer skin.</p>"
+          }
+        },
+        "heading_7": {
+          "type": "heading",
+          "settings": {
+            "text": "What to look for in a skin-safe protein powder"
+          }
+        },
+        "list_8": {
+          "type": "list",
+          "settings": {
+            "text": "<ul><li><strong>Plant-based, dairy-free:</strong> no whey, casein, or milk solids.</li><li><strong>Complete amino profile:</strong> all 9 essential amino acids. Fava bean + fermented yeast is one of the cleanest combinations.</li><li><strong>No artificial sweeteners:</strong> sucralose and acesulfame K disrupt gut bacteria. Stevia is the cleaner option.</li><li><strong>No gums, no soy lecithin:</strong> sunflower lecithin keeps shakes smooth without inflammatory fillers.</li><li><strong>A prebiotic:</strong> apple pectin supports the gut bacteria that keep your skin calm.</li></ul>"
+          }
+        },
+        "heading_9": {
+          "type": "heading",
+          "settings": {
+            "text": "How GlowForm is built"
+          }
+        },
+        "text_10": {
+          "type": "text",
+          "settings": {
+            "text": "<p>GlowForm is fava bean protein isolate + YESTEIN™ fermented nutritional yeast, 21g of complete plant protein, plus apple pectin prebiotic, MCT oil, sunflower lecithin, and real Nidau + Nightfall cocoa. Stevia only. No dairy, no soy, no gluten, no gums.</p><p>Most customers notice calmer skin within 3–6 weeks of swapping out whey. That timeline tracks with the gut-skin axis literature: inflammation takes time to settle, and skin cell turnover is on a roughly 4-week cycle.</p>"
+          }
+        },
+        "image_11": {
+          "type": "image",
+          "settings": {
+            "fallback": "gf-tub-powder.webp",
+            "alt": "GlowForm Skin-Safe Protein tub next to a pile of chocolate protein powder",
+            "caption": "21g of complete plant protein per serving, sweetened only with stevia."
+          }
+        },
+        "heading_12": {
+          "type": "heading",
+          "settings": {
+            "text": "Common questions"
+          }
+        },
+        "faq_13": {
+          "type": "faq",
+          "settings": {
+            "question": "Is plant protein as effective as whey for muscle growth?",
+            "answer": "<p>Yes, as long as it's a complete protein with all 9 essential amino acids and you hit your daily target. Fava + yeast covers the full profile.</p>"
+          }
+        },
+        "faq_14": {
+          "type": "faq",
+          "settings": {
+            "question": "Is pea protein the same as fava protein?",
+            "answer": "<p>Both are legume-based. Fava tends to mix smoother and has a milder taste; pea is often gritty and beany without a lot of masking.</p>"
+          }
+        },
+        "faq_15": {
+          "type": "faq",
+          "settings": {
+            "question": "Will switching off whey really clear my skin?",
+            "answer": "<p>If dairy is one of your triggers, removing it usually helps within 3–6 weeks. Skin is multi-factorial, so GlowForm isn't a cure-all: sleep, stress, hormones, and skincare all play a part. But removing a daily inflammatory input is one of the simplest levers you can pull.</p>"
+          }
+        },
+        "cta_16": {
+          "type": "cta",
+          "settings": {
+            "heading": "Ready to try a skin-safe protein?",
+            "text": "Subscribe & save · [price]/month, cancel anytime.",
+            "button_label": "Shop GlowForm",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "callout_1",
+        "heading_2",
+        "text_3",
+        "image_4",
+        "heading_5",
+        "text_6",
+        "heading_7",
+        "list_8",
+        "heading_9",
+        "text_10",
+        "image_11",
+        "heading_12",
+        "faq_13",
+        "faq_14",
+        "faq_15",
+        "cta_16"
+      ],
+      "settings": {
+        "eyebrow": "Learn",
+        "title": "Does whey protein cause acne? The honest guide to dairy, gut health, and clear skin",
+        "dek": "<p>A research-backed breakdown of why dairy-based protein powders are linked to breakouts, and how a plant-based, skin-safe protein can give you 21g of complete protein without trashing your skin.</p>",
+        "byline": "By the GlowForm team",
+        "hero_fallback": "gf-real-plant.webp",
+        "hero_alt": "A tub of GlowForm Skin-Safe Protein on a wooden floor beside a house plant"
+      }
+    }
+  },
+  "order": [
+    "article"
+  ]
+}

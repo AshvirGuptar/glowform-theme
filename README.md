@@ -42,7 +42,8 @@ section is designed to get a shopper to **Add to Cart** in as few clicks as poss
 | Learn (latest blog posts) | `sections/gf-learn.liquid` | `#learn` |
 | FAQ | `sections/gf-faq.liquid` | `#faq` |
 | Guarantee call to action | `sections/gf-cta.liquid` | |
-| Company info (optional disclaimer line) | `sections/gf-disclaimer.liquid` | |
+| Footer (links + company line) | `sections/gf-footer.liquid` | |
+| Learn guide (long-form article page) | `sections/gf-article.liquid` + `templates/page.learn.json` | `/pages/learn` |
 
 Shared pieces: `snippets/gf-offers.liquid` (purchase options), `snippets/gf-add-form.liquid`
 (one-click add to cart), `assets/gf-base.css` (styles) and `assets/gf.js` (buy box, sticky bar,
@@ -95,19 +96,25 @@ settings (which the admin stores as hex and are set to the same values).
 
    Upload the product photos to the product. Until you do, the theme shows the bundled images.
 2. **Subscribe & Save ($44, save $25, free US shipping).** Install **Shopify Subscriptions** and add
-   a monthly plan to the *1 Tub* variant with a **$10 fixed discount** ($54 → $44). The theme shows
+   a monthly plan to the *1 Tub* variant with a **$10 fixed discount** ($54 → $44). To offer
+   delivery every 30, 45 or 60 days, add one plan per frequency in the same plan group: the buy box
+   then shows a "Deliver every" picker under Subscribe & Save automatically. The theme shows
    it against the $69 compare-at price automatically, and hides the option until a plan exists.
    For free shipping on subscriptions, add a free-shipping rate or automatic discount that applies
    to subscription orders, plus free US shipping on orders over $100.
 3. **Theme settings → GlowForm.** Pick the product and edit offer titles, descriptions and badges.
 4. **Reviews (optional).** Any reviews app that writes Shopify's standard `reviews.rating`
    metafields turns on the star rating. Nothing is shown without real reviews.
-5. **Policies.** In *Settings → Policies*, add the refund policy (returns within **60 days** with an
-   **undamaged product seal**), the subscription policy (billing, shipping, skip/pause/cancel) and the
+5. **Policies.** In *Settings → Policies*, add the refund policy (60-Day Glow Guarantee: returns within **60 days** of
+   delivery, **opened or unopened**), the subscription policy (billing, shipping, skip/pause/cancel) and the
    privacy policy. The buy box links to the subscription policy automatically.
 6. **SEO.** Set the homepage title and meta description in *Online Store → Preferences*, and write
    the full product description on the product.
-7. **Learn.** Create a blog and pick it in the Learn section. Its latest three posts replace the
+7. **Learn guide.** In *Online Store → Pages*, add a page titled **Learn** (its URL becomes
+   `/pages/learn`) and choose the **learn** template. Leave the content empty: the article lives in
+   the template. Set its SEO title and description to the guide's headline and intro. Optional: in
+   *Online Store → Navigation → URL redirects*, redirect `/learn` to `/pages/learn`.
+8. **Learn section blog (optional).** Create a blog and pick it in the Learn section. Its latest three posts replace the
    placeholder cards.
 
 ## Connecting to Shopify

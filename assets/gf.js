@@ -91,7 +91,12 @@
       }
 
       this.addEventListener('change', (event) => {
-        if (event.target.matches('[data-gf-offer]') || event.target === this.qtyInput) this.update();
+        if (
+          event.target.matches('[data-gf-offer]') ||
+          event.target.matches('[data-gf-plan-select]') ||
+          event.target === this.qtyInput
+        )
+          this.update();
       });
 
       this.addEventListener('click', (event) => {
@@ -132,8 +137,26 @@
     update() {
       const offer = this.offer;
       if (!offer) return;
-      const data = offer.dataset;
+      const data = { ...offer.dataset };
       const qty = Math.max(1, parseInt(this.qtyInput.value, 10) || 1);
+
+      // Subscribe & Save with several delivery frequencies: the picked plan sets plan id + price.
+      const picker = this.querySelector('[data-gf-plan-picker]');
+      if (picker) {
+        const isSub = offer.value === 'subscribe';
+        picker.hidden = !isSub;
+        const chosen = picker.querySelector('[data-gf-plan-select]')?.selectedOptions[0];
+        if (chosen) {
+          const subPrice = this.querySelector('[data-gf-sub-price]');
+          if (subPrice) subPrice.innerHTML = moneyHTML(formatMoney(chosen.dataset.priceCents, this.moneyFormat));
+          if (isSub) {
+            data.sellingPlan = chosen.value;
+            data.priceCents = chosen.dataset.priceCents;
+            data.planName = chosen.dataset.planName;
+          }
+        }
+      }
+
       const price = parseInt(data.priceCents, 10) || 0;
       const compare = parseInt(data.compareCents, 10) || 0;
       const fmt = (c) => formatMoney(c, this.moneyFormat);

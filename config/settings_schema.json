@@ -63,7 +63,14 @@
         "type": "text",
         "id": "gf_offer_sub_desc",
         "label": "Subscription description",
-        "default": "Ships free every 30 days. Skip or cancel anytime."
+        "default": "Ships free every 30 days. Skip or cancel anytime.",
+        "info": "With several delivery frequencies, the \"multi-frequency\" description below is used instead."
+      },
+      {
+        "type": "text",
+        "id": "gf_offer_sub_desc_multi",
+        "label": "Subscription description (several frequencies)",
+        "default": "Ships free on your schedule. Skip or cancel anytime."
       },
       {
         "type": "text",

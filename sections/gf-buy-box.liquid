@@ -195,6 +195,26 @@
           -%}
         </fieldset>
 
+        {%- comment -%} Delivery frequency: shown when the subscription has more than one plan (e.g. 30 / 45 / 60 days) {%- endcomment -%}
+        {%- if has_sub and v1.selling_plan_allocations.size > 1 -%}
+          <div class="gf-plan-picker" data-gf-plan-picker {% if default_key != 'subscribe' %}hidden{% endif %}>
+            <label for="GFPlan-{{ section.id }}">{{ section.settings.frequency_label | default: 'Deliver every' | escape }}</label>
+            <div class="gf-plan-picker__field">
+            <select id="GFPlan-{{ section.id }}" data-gf-plan-select>
+              {%- for alloc in v1.selling_plan_allocations -%}
+                <option
+                  value="{{ alloc.selling_plan.id }}"
+                  data-price-cents="{{ alloc.price }}"
+                  data-plan-name="{{ alloc.selling_plan.name | escape }}"
+                >
+                  {{- alloc.selling_plan.name | escape }} · {{ alloc.price | money_without_trailing_zeros -}}
+                </option>
+              {%- endfor -%}
+            </select>
+            </div>
+          </div>
+        {%- endif -%}
+
         <product-form class="gf-buy__form" data-hide-errors="false">
           {%- form 'product',
             gf_product,
@@ -438,6 +458,13 @@
       "id": "options_label",
       "label": "Options heading",
       "default": "Choose your plan"
+    },
+    {
+      "type": "text",
+      "id": "frequency_label",
+      "label": "Delivery frequency label",
+      "info": "Shown above the frequency picker when Subscribe & Save has more than one plan (e.g. every 30, 45 or 60 days).",
+      "default": "Deliver every"
     },
     {
       "type": "text",

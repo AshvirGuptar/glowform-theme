@@ -25,11 +25,12 @@
           "type": "facts",
           "settings": {
             "title": "Nutrition",
-            "serving_size": "2 scoops (34.7g)",
             "servings": "24",
-            "calories": "110",
-            "protein": "21g",
-            "note": ""
+            "serving_size": "2 scoops (34.7g)",
+            "rows": "Calories | 110 |\n- Calories From Fat | 15 |\nTotal Fat | 1.5 g | 2%\n- Saturated Fat | 1 g | 4%\nTotal Carbohydrates | 4 g | 1%\n- Dietary Fiber | 1 g | 4%\n- Total Sugars | 1 g | ***\nProtein | 21 g | ***\nVitamin D | 2 mcg | 11%\nIron | 1 mg | 6%\nPhosphorus | 18 mg | 1%\nMagnesium | 13 mg | 3%\nSodium | 190 mg | 8%\nPotassium | 105 mg | 2%",
+            "footnote": "<p>**The % Daily Value (DV) tells you how much a nutrient in a serving of food contributes to a diet. 2,000 calories a day are used for general nutrition advice.</p><p>***Daily Value (DV) not established.</p>",
+            "note": "",
+            "show_dv": false
           }
         },
         "buy_5": {
@@ -50,7 +51,7 @@
           "type": "accordion",
           "settings": {
             "title": "Shipping & guarantee",
-            "content": "<p>Free US shipping on orders over $100, and always free on Subscribe &amp; Save. Subscriptions ship every 30 days; skip, pause or cancel anytime from your account.</p><p><strong>60 Day Skin-Safe Guarantee:</strong> if you don't love it, we'll refund every penny. Returns are accepted within 60 days of delivery, opened or unopened.</p>"
+            "content": "<p>Free US shipping on orders over $100, and always free on Subscribe &amp; Save. Subscriptions ship every 30 days; skip, pause or cancel anytime from your account.</p><p><strong>60-Day Glow Guarantee:</strong> if you don't love it, we'll refund every penny. Return it within 60 days of delivery, opened or unopened, and we'll send you a free return label.</p>"
           }
         },
         "icon_1": {
@@ -176,7 +177,8 @@
         "heading": "The protein powder your skin actually wants.",
         "text": "<p>Most protein is formulated for the gym. GlowForm is formulated for the full picture, your muscles, your gut, and your skin.</p>",
         "button_label": "Shop GlowForm",
-        "button_link": "#buy"
+        "button_link": "#buy",
+        "topo": true
       }
     },
     "compare": {

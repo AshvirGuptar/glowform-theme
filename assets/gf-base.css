@@ -1746,40 +1746,85 @@ gf-buy-box,
   margin-bottom: 0;
 }
 
-/* Supplement facts */
+/* Supplement facts panel (mirrors the printed label) */
 .gf-facts {
-  width: 100%;
   max-width: 44rem;
+  padding: 0.8rem 1.2rem 1rem;
   border: 2px solid var(--gf-foreground);
-  border-collapse: collapse;
   color: var(--gf-foreground);
+  font-family: var(--gf-font-body);
   font-size: 1.4rem;
+  line-height: 1.35;
 }
 
-.gf-facts caption {
-  padding: 0.6rem 1rem;
-  border: 2px solid var(--gf-foreground);
-  border-bottom: 0;
-  font-family: var(--gf-font-display);
-  font-size: 2.4rem;
-  text-align: left;
+.gf-facts__title {
+  margin: 0;
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.gf-facts__serving {
+  margin: 0.4rem 0 0;
+  padding-bottom: 0.6rem;
+  border-bottom: 8px solid var(--gf-foreground);
+  font-size: 1.5rem;
+}
+
+.gf-facts table {
+  width: 100%;
+  border-collapse: collapse;
 }
 
 .gf-facts th,
 .gf-facts td {
-  padding: 0.6rem 1rem;
+  padding: 0.35rem 0;
+  border: 0;
   border-top: 1px solid var(--gf-foreground);
   font-weight: 400;
+  letter-spacing: 0;
   text-align: left;
+  box-shadow: none;
 }
 
-.gf-facts td:last-child {
+.gf-facts td {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.gf-facts td:nth-child(2):not(:last-child) {
+  padding-right: 1.2rem;
+}
+
+.gf-facts thead th {
+  border-top: 0;
+  font-weight: 700;
+  font-size: 1.3rem;
   text-align: right;
 }
 
-.gf-facts .gf-facts__thick th,
-.gf-facts .gf-facts__thick td {
-  border-top-width: 6px;
+.gf-facts thead th:first-child {
+  text-align: left;
+}
+
+.gf-facts tbody tr:last-child th,
+.gf-facts tbody tr:last-child td {
+  border-bottom: 8px solid var(--gf-foreground);
+}
+
+.gf-facts__sub th {
+  padding-left: 1.6rem;
+}
+
+.gf-facts__note {
+  margin-top: 0.6rem;
+  font-size: 1.2rem;
+  line-height: 1.4;
+}
+
+.gf-facts__note p {
+  margin: 0;
 }
 
 /* ---------- Sticky add-to-cart bar ---------- */
@@ -1823,7 +1868,7 @@ gf-buy-box,
   color: var(--gf-foreground);
 }
 
-.gf-sticky__icon svg {
+.gf-sticky__icon svg:not(.gf-sticky__mark) {
   width: 1.8rem;
   height: 1.8rem;
 }
@@ -1902,7 +1947,7 @@ gf-buy-box,
     height: 5.6rem;
     border-radius: var(--gf-radius-xl);
   }
-  .gf-sticky__icon svg {
+  .gf-sticky__icon svg:not(.gf-sticky__mark) {
     width: 2.2rem;
     height: 2.2rem;
   }
@@ -2609,4 +2654,151 @@ cart-drawer.drawer {
 
 .gf-buy__icons + .gf-accordions {
   margin-top: 2.4rem;
+}
+
+/* ==========================================================================
+   Halo brand moments (sparkles + gold halo from the logo)
+   Gold stays reserved for the halo itself.
+   ========================================================================== */
+
+/* 2. Plan picker: the selected plan's radio becomes a brand sparkle */
+.gf-option__radio {
+  position: relative;
+}
+
+.gf-option:has(input:checked) .gf-option__radio {
+  border-color: transparent;
+}
+
+.gf-option:has(input:checked) .gf-option__radio::after {
+  position: absolute;
+  inset: -0.2rem;
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: var(--gf-primary);
+  transform: none;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z'/%3E%3C/svg%3E") no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z'/%3E%3C/svg%3E") no-repeat center / contain;
+  animation: gf-pop 0.35s cubic-bezier(0.3, 1.6, 0.6, 1);
+}
+
+@keyframes gf-pop {
+  from { transform: scale(0.4) rotate(-45deg); opacity: 0; }
+  to { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+/* 3. Topographic halo lines (faint, behind content) */
+.gf-topo {
+  position: relative;
+  isolation: isolate;
+}
+
+.gf-topo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--gf-primary);
+  opacity: 0.14;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800'%3E%3Cg fill='none' stroke='black' stroke-width='1.4'%3E%3Cellipse cx='600' cy='400' rx='70' ry='29' transform='rotate%28-6.0 600 400%29'/%3E%3Cellipse cx='600' cy='400' rx='132' ry='55' transform='rotate%28-4.9 600 400%29'/%3E%3Cellipse cx='600' cy='400' rx='194' ry='81' transform='rotate%28-3.8 600 400%29'/%3E%3Cellipse cx='600' cy='400' rx='256' ry='108' transform='rotate%28-2.7 600 400%29'/%3E%3Cellipse cx='600' cy='400' rx='318' ry='134' transform='rotate%28-1.6 600 400%29'/%3E%3Cellipse cx='600' cy='400' rx='380' ry='160' transform='rotate%28-0.5 600 400%29'/%3E%3Cellipse cx='600' cy='400' rx='442' ry='186' transform='rotate%280.6 600 400%29'/%3E%3Cellipse cx='600' cy='400' rx='504' ry='212' transform='rotate%281.7 600 400%29'/%3E%3Cellipse cx='600' cy='400' rx='566' ry='238' transform='rotate%282.8 600 400%29'/%3E%3Cellipse cx='600' cy='400' rx='628' ry='264' transform='rotate%283.9 600 400%29'/%3E%3Cellipse cx='600' cy='400' rx='690' ry='290' transform='rotate%285.0 600 400%29'/%3E%3Cellipse cx='600' cy='400' rx='752' ry='316' transform='rotate%286.1 600 400%29'/%3E%3Cellipse cx='600' cy='400' rx='814' ry='342' transform='rotate%287.2 600 400%29'/%3E%3Cellipse cx='600' cy='400' rx='876' ry='368' transform='rotate%288.3 600 400%29'/%3E%3C/g%3E%3C/svg%3E") no-repeat 50% 50% / cover;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800'%3E%3Cg fill='none' stroke='black' stroke-width='1.4'%3E%3Cellipse cx='600' cy='400' rx='70' ry='29' transform='rotate%28-6.0 600 400%29'/%3E%3Cellipse cx='600' cy='400' rx='132' ry='55' transform='rotate%28-4.9 600 400%29'/%3E%3Cellipse cx='600' cy='400' rx='194' ry='81' transform='rotate%28-3.8 600 400%29'/%3E%3Cellipse cx='600' cy='400' rx='256' ry='108' transform='rotate%28-2.7 600 400%29'/%3E%3Cellipse cx='600' cy='400' rx='318' ry='134' transform='rotate%28-1.6 600 400%29'/%3E%3Cellipse cx='600' cy='400' rx='380' ry='160' transform='rotate%28-0.5 600 400%29'/%3E%3Cellipse cx='600' cy='400' rx='442' ry='186' transform='rotate%280.6 600 400%29'/%3E%3Cellipse cx='600' cy='400' rx='504' ry='212' transform='rotate%281.7 600 400%29'/%3E%3Cellipse cx='600' cy='400' rx='566' ry='238' transform='rotate%282.8 600 400%29'/%3E%3Cellipse cx='600' cy='400' rx='628' ry='264' transform='rotate%283.9 600 400%29'/%3E%3Cellipse cx='600' cy='400' rx='690' ry='290' transform='rotate%285.0 600 400%29'/%3E%3Cellipse cx='600' cy='400' rx='752' ry='316' transform='rotate%286.1 600 400%29'/%3E%3Cellipse cx='600' cy='400' rx='814' ry='342' transform='rotate%287.2 600 400%29'/%3E%3Cellipse cx='600' cy='400' rx='876' ry='368' transform='rotate%288.3 600 400%29'/%3E%3C/g%3E%3C/svg%3E") no-repeat 50% 50% / cover;
+  pointer-events: none;
+}
+
+.gf-topo--right::before {
+  -webkit-mask-position: 85% 50%;
+  mask-position: 85% 50%;
+  -webkit-mask-size: 130% auto;
+  mask-size: 130% auto;
+}
+
+.gf-topo--top::before {
+  bottom: auto;
+  height: 64rem;
+  opacity: 0.12;
+  -webkit-mask-position: 50% 0%;
+  mask-position: 50% 0%;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800'%3E%3Cg fill='none' stroke='black' stroke-width='1.4'%3E%3Cellipse cx='600' cy='400' rx='70' ry='29' transform='rotate%28-6.0 600 400%29'/%3E%3Cellipse cx='600' cy='400' rx='132' ry='55' transform='rotate%28-4.9 600 400%29'/%3E%3Cellipse cx='600' cy='400' rx='194' ry='81' transform='rotate%28-3.8 600 400%29'/%3E%3Cellipse cx='600' cy='400' rx='256' ry='108' transform='rotate%28-2.7 600 400%29'/%3E%3Cellipse cx='600' cy='400' rx='318' ry='134' transform='rotate%28-1.6 600 400%29'/%3E%3Cellipse cx='600' cy='400' rx='380' ry='160' transform='rotate%28-0.5 600 400%29'/%3E%3Cellipse cx='600' cy='400' rx='442' ry='186' transform='rotate%280.6 600 400%29'/%3E%3Cellipse cx='600' cy='400' rx='504' ry='212' transform='rotate%281.7 600 400%29'/%3E%3Cellipse cx='600' cy='400' rx='566' ry='238' transform='rotate%282.8 600 400%29'/%3E%3Cellipse cx='600' cy='400' rx='628' ry='264' transform='rotate%283.9 600 400%29'/%3E%3Cellipse cx='600' cy='400' rx='690' ry='290' transform='rotate%285.0 600 400%29'/%3E%3Cellipse cx='600' cy='400' rx='752' ry='316' transform='rotate%286.1 600 400%29'/%3E%3Cellipse cx='600' cy='400' rx='814' ry='342' transform='rotate%287.2 600 400%29'/%3E%3Cellipse cx='600' cy='400' rx='876' ry='368' transform='rotate%288.3 600 400%29'/%3E%3C/g%3E%3C/svg%3E"), linear-gradient(black 55%, transparent);
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800'%3E%3Cg fill='none' stroke='black' stroke-width='1.4'%3E%3Cellipse cx='600' cy='400' rx='70' ry='29' transform='rotate%28-6.0 600 400%29'/%3E%3Cellipse cx='600' cy='400' rx='132' ry='55' transform='rotate%28-4.9 600 400%29'/%3E%3Cellipse cx='600' cy='400' rx='194' ry='81' transform='rotate%28-3.8 600 400%29'/%3E%3Cellipse cx='600' cy='400' rx='256' ry='108' transform='rotate%28-2.7 600 400%29'/%3E%3Cellipse cx='600' cy='400' rx='318' ry='134' transform='rotate%28-1.6 600 400%29'/%3E%3Cellipse cx='600' cy='400' rx='380' ry='160' transform='rotate%28-0.5 600 400%29'/%3E%3Cellipse cx='600' cy='400' rx='442' ry='186' transform='rotate%280.6 600 400%29'/%3E%3Cellipse cx='600' cy='400' rx='504' ry='212' transform='rotate%281.7 600 400%29'/%3E%3Cellipse cx='600' cy='400' rx='566' ry='238' transform='rotate%282.8 600 400%29'/%3E%3Cellipse cx='600' cy='400' rx='628' ry='264' transform='rotate%283.9 600 400%29'/%3E%3Cellipse cx='600' cy='400' rx='690' ry='290' transform='rotate%285.0 600 400%29'/%3E%3Cellipse cx='600' cy='400' rx='752' ry='316' transform='rotate%286.1 600 400%29'/%3E%3Cellipse cx='600' cy='400' rx='814' ry='342' transform='rotate%287.2 600 400%29'/%3E%3Cellipse cx='600' cy='400' rx='876' ry='368' transform='rotate%288.3 600 400%29'/%3E%3C/g%3E%3C/svg%3E"), linear-gradient(black 55%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+.gf-cta.gf-topo::before {
+  opacity: 0.2;
+}
+
+/* 4. Science list: brand sparkle bullets */
+.gf-checklist--halo li::before {
+  top: 0.2rem;
+  left: 0.2rem;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 0;
+  background: var(--gf-primary);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z'/%3E%3C/svg%3E") no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+.gf-checklist--halo li::after {
+  content: none;
+}
+
+/* 5. Add to cart: sparkle burst + halo on the cart icon */
+.gf-burst {
+  position: fixed;
+  z-index: var(--gf-z-drawer);
+  width: 1.6rem;
+  height: 1.6rem;
+  margin: -0.8rem 0 0 -0.8rem;
+  background: var(--gf-primary);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z'/%3E%3C/svg%3E") no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z'/%3E%3C/svg%3E") no-repeat center / contain;
+  pointer-events: none;
+  animation: gf-burst 0.7s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+}
+
+@keyframes gf-burst {
+  0% { transform: translate(0, 0) scale(0.3); opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: translate(var(--gf-dx), var(--gf-dy)) scale(1); opacity: 0; }
+}
+
+#cart-icon-bubble.gf-cart-glow::after {
+  content: '';
+  position: absolute;
+  left: -0.4rem;
+  right: -0.4rem;
+  top: -0.9rem;
+  height: 1.2rem;
+  border: 2px solid var(--gf-gold);
+  border-radius: 50%;
+  animation: gf-pop 0.35s cubic-bezier(0.3, 1.6, 0.6, 1), gf-fade 1.4s ease 0.4s forwards;
+}
+
+@keyframes gf-fade {
+  to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gf-option__radio::after {
+    animation: none !important;
+  }
+  .gf-burst {
+    display: none;
+  }
+}
+
+
+/* Sticky bar: GlowForm mark (three sparkles + halo) */
+.gf-sticky__icon .gf-sticky__mark {
+  width: 3.4rem;
+  height: auto;
+}
+
+@media screen and (min-width: 768px) {
+  .gf-sticky__icon .gf-sticky__mark {
+    width: 4.2rem;
+  }
 }

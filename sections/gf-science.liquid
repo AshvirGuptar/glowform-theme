@@ -1,4 +1,4 @@
-<section class="gf-section{% if section.settings.tint %} gf-section--tint{% endif %}" id="{{ section.settings.anchor | default: 'science' | handleize }}">
+<section class="gf-section{% if section.settings.tint %} gf-section--tint{% endif %}{% if section.settings.topo %} gf-topo gf-topo--right{% endif %}" id="{{ section.settings.anchor | default: 'science' | handleize }}">
   <div class="gf-container gf-split{% if section.settings.image_right %} gf-split--reverse{% endif %}">
     <div class="gf-split__media">
       <div class="gf-media-card">
@@ -32,7 +32,7 @@
         <div class="gf-lede">{{ section.settings.text }}</div>
       {%- endif -%}
       {%- if section.blocks.size > 0 -%}
-        <ul class="gf-checklist">
+        <ul class="gf-checklist gf-checklist--halo">
           {%- for block in section.blocks -%}
             <li {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</li>
           {%- endfor -%}
@@ -58,6 +58,7 @@
     { "type": "image_picker", "id": "image", "label": "Image" },
     { "type": "checkbox", "id": "image_right", "label": "Image on the right", "default": false },
     { "type": "checkbox", "id": "tint", "label": "Tinted background", "default": true },
+    { "type": "checkbox", "id": "topo", "label": "Halo line pattern background", "default": true },
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The Science" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "The protein powder your skin actually wants." },
     {

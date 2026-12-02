@@ -65,7 +65,7 @@
                     alt: block.settings.image.alt | default: block.settings.title
                 }}
               {%- else -%}
-                {%- assign fallback_images = 'gf-lifestyle-scoop.webp,gf-lifestyle-car.webp,gf-tub-duo.webp' | split: ',' -%}
+                {%- assign fallback_images = 'gf-lifestyle-scoop.webp,gf-real-kitchen.webp,gf-tub-duo.webp' | split: ',' -%}
                 {%- assign fallback_index = forloop.index0 | modulo: 3 -%}
                 <img
                   src="{{ fallback_images[fallback_index] | asset_url }}"

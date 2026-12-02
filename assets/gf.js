@@ -236,7 +236,9 @@
       let footerVisible = false;
       const blockers = new Set();
       const render = () => {
-        const show = !actionsVisible && !footerVisible && blockers.size === 0 && window.scrollY > 480;
+        // In homepage-hero mode the bar shows from page load (mobile) until the real button is on screen.
+        const eager = this.hasAttribute('data-gf-hero');
+        const show = !actionsVisible && !footerVisible && blockers.size === 0 && (eager || window.scrollY > 480);
         this.sticky.classList.toggle('is-visible', show);
         this.sticky.toggleAttribute('inert', !show);
       };

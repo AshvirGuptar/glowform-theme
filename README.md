@@ -33,7 +33,7 @@ section is designed to get a shopper to **Add to Cart** in as few clicks as poss
 | --- | --- | --- |
 | Scrolling announcement banner | `sections/gf-marquee.liquid` | |
 | Header (anchor nav, CTA, cart drawer) | `sections/gf-header.liquid` | |
-| Hero + Quick Add | `sections/gf-hero.liquid` | |
+| Hero (optional; homepage uses the buy box as its hero) | `sections/gf-hero.liquid` | |
 | Icon strip | `sections/gf-badges.liquid` | |
 | Quick shop cards | `sections/gf-quick-shop.liquid` | `#shop` |
 | The Science | `sections/gf-science.liquid` | `#science` |

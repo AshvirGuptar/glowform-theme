@@ -1,21 +1,5 @@
 {
   "sections": {
-    "hero": {
-      "type": "gf-hero",
-      "settings": {
-        "pill": "Restocked · Ships today",
-        "heading": "Finally. A Protein That Works With Your",
-        "heading_accent": "Skin.",
-        "squiggle": true,
-        "text": "<p>Plant-based, dairy-free protein for people who care about what goes in, and what shows up on, their skin. No whey, no dairy, no breakouts.</p>",
-        "primary_label": "Shop Now · Restocked",
-        "primary_link": "#buy",
-        "show_quick_add": true,
-        "quick_add_label": "Quick Add",
-        "float_title": "21g plant protein",
-        "float_text": "Fava bean + fermented yeast"
-      }
-    },
     "badges": {
       "type": "gf-badges",
       "blocks": {
@@ -296,7 +280,7 @@
       ],
       "settings": {
         "anchor": "buy",
-        "eyebrow": "Shop GlowForm",
+        "eyebrow": "",
         "subtitle": "Chocolate · 21g plant protein · 29.4oz (833g)",
         "description": "<p>Finally, a protein you can take every day without your skin paying the price. Plant-based, dairy-free, sweetened only with stevia.</p>",
         "options_label": "Choose your plan",
@@ -308,7 +292,11 @@
         "sticky_visual": "icon",
         "sticky_status": "Restocked",
         "sticky_show_qty": false,
-        "frequency_label": "Deliver every"
+        "frequency_label": "Deliver every",
+        "hero_mode": true,
+        "pill": "Restocked · Ships today",
+        "headline": "Finally. A Protein That Works With Your",
+        "headline_accent": "Skin."
       }
     },
     "learn": {
@@ -424,12 +412,11 @@
     }
   },
   "order": [
-    "hero",
+    "buy",
     "badges",
-    "quick_shop",
     "science",
     "compare",
-    "buy",
+    "quick_shop",
     "learn",
     "faq",
     "cta"

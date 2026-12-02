@@ -96,15 +96,17 @@ settings (which the admin stores as hex and are set to the same values).
 
    Upload the product photos to the product. Until you do, the theme shows the bundled images.
 2. **Subscribe & Save ($44, save $25, free US shipping).** Install **Shopify Subscriptions** and add
-   a monthly plan to the *1 Tub* variant with a **$10 fixed discount** ($54 → $44). The theme shows
+   a monthly plan to the *1 Tub* variant with a **$10 fixed discount** ($54 → $44). To offer
+   delivery every 30, 45 or 60 days, add one plan per frequency in the same plan group: the buy box
+   then shows a "Deliver every" picker under Subscribe & Save automatically. The theme shows
    it against the $69 compare-at price automatically, and hides the option until a plan exists.
    For free shipping on subscriptions, add a free-shipping rate or automatic discount that applies
    to subscription orders, plus free US shipping on orders over $100.
 3. **Theme settings → GlowForm.** Pick the product and edit offer titles, descriptions and badges.
 4. **Reviews (optional).** Any reviews app that writes Shopify's standard `reviews.rating`
    metafields turns on the star rating. Nothing is shown without real reviews.
-5. **Policies.** In *Settings → Policies*, add the refund policy (returns within **60 days** with an
-   **undamaged product seal**), the subscription policy (billing, shipping, skip/pause/cancel) and the
+5. **Policies.** In *Settings → Policies*, add the refund policy (60-Day Glow Guarantee: returns within **60 days** of
+   delivery, **opened or unopened**), the subscription policy (billing, shipping, skip/pause/cancel) and the
    privacy policy. The buy box links to the subscription policy automatically.
 6. **SEO.** Set the homepage title and meta description in *Online Store → Preferences*, and write
    the full product description on the product.

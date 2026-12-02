@@ -1,0 +1,82 @@
+{%- liquid
+  assign gf_product = section.settings.product | default: settings.gf_product
+  if gf_product == blank
+    assign gf_product = collections.all.products.first
+  endif
+  assign offer_count = 1
+  if settings.gf_enable_subscription and gf_product.variants.first.selling_plan_allocations.size > 0
+    assign offer_count = offer_count | plus: 1
+  endif
+  assign extra = gf_product.variants.size | minus: 1
+  if extra > 2
+    assign extra = 2
+  endif
+  assign offer_count = offer_count | plus: extra
+-%}
+
+<section class="gf-section gf-section--line" id="{{ section.settings.anchor | default: 'shop' | handleize }}">
+  <div class="gf-container">
+    <div class="gf-section-head">
+      {%- if section.settings.eyebrow != blank -%}
+        <span class="gf-eyebrow">{{ section.settings.eyebrow | escape }}</span>
+      {%- endif -%}
+      <h2 class="gf-h2">{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.text != blank -%}
+        <div class="gf-lede">{{ section.settings.text }}</div>
+      {%- endif -%}
+    </div>
+
+    {%- if gf_product != blank -%}
+      <div class="gf-offer-grid" data-gf-hide-sticky style="--gf-offer-count: {{ offer_count }};">
+        {%- render 'gf-offers', product: gf_product, style: 'cards', section_id: section.id -%}
+      </div>
+    {%- else -%}
+      <p class="gf-lede" style="text-align:center">
+        Choose your product in Theme settings → GlowForm to show purchase options here.
+      </p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "GF Quick shop",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product",
+      "info": "Leave blank to use the product chosen in Theme settings → GlowForm."
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor ID",
+      "default": "shop"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Quick shop"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Pick your glow. Add to cart."
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>No page-hopping. One click, you're done.</p>"
+    }
+  ],
+  "presets": [
+    {
+      "name": "GF Quick shop"
+    }
+  ]
+}
+{% endschema %}

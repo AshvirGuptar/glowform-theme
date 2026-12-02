@@ -1,11 +1,141 @@
 [
   {
     "name": "theme_info",
-    "theme_name": "Dawn",
-    "theme_version": "16.2.0",
-    "theme_author": "Shopify",
+    "theme_name": "GlowForm",
+    "theme_version": "1.0.0",
+    "theme_author": "GlowForm Inc (based on Dawn 16.2.0 by Shopify)",
     "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
     "theme_support_url": "https://support.shopify.com/"
+  },
+  {
+    "name": "GlowForm",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "GlowForm is a one-product store. The homepage and product page read prices, variants and subscriptions from the product you pick here."
+      },
+      {
+        "type": "product",
+        "id": "gf_product",
+        "label": "GlowForm product"
+      },
+      {
+        "type": "number",
+        "id": "gf_servings_per_tub",
+        "label": "Servings per tub",
+        "default": 24,
+        "info": "Used for the per-serving price on the quick shop cards."
+      },
+      {
+        "type": "header",
+        "content": "Subscribe & Save"
+      },
+      {
+        "type": "checkbox",
+        "id": "gf_enable_subscription",
+        "label": "Show Subscribe & Save",
+        "default": true,
+        "info": "Needs a subscription app (e.g. Shopify Subscriptions) with a selling plan on the first variant."
+      },
+      {
+        "type": "select",
+        "id": "gf_default_offer",
+        "label": "Pre-selected option",
+        "options": [
+          {
+            "value": "subscribe",
+            "label": "Subscribe & Save"
+          },
+          {
+            "value": "single",
+            "label": "One-time purchase"
+          }
+        ],
+        "default": "subscribe"
+      },
+      {
+        "type": "text",
+        "id": "gf_offer_sub_title",
+        "label": "Subscription title",
+        "default": "Subscribe & Save"
+      },
+      {
+        "type": "text",
+        "id": "gf_offer_sub_desc",
+        "label": "Subscription description",
+        "default": "Ships free every 30 days. Skip or cancel anytime."
+      },
+      {
+        "type": "text",
+        "id": "gf_offer_sub_badge",
+        "label": "Subscription badge",
+        "default": "Most popular"
+      },
+      {
+        "type": "header",
+        "content": "Variant 1 (single tub)"
+      },
+      {
+        "type": "text",
+        "id": "gf_offer_1_title",
+        "label": "Title",
+        "default": "One-Time Purchase"
+      },
+      {
+        "type": "text",
+        "id": "gf_offer_1_desc",
+        "label": "Description",
+        "default": "One tub, no commitment."
+      },
+      {
+        "type": "text",
+        "id": "gf_offer_1_badge",
+        "label": "Badge"
+      },
+      {
+        "type": "header",
+        "content": "Variant 2 (2 tubs)"
+      },
+      {
+        "type": "text",
+        "id": "gf_offer_2_title",
+        "label": "Title",
+        "default": "Bundle Pack (2)"
+      },
+      {
+        "type": "text",
+        "id": "gf_offer_2_desc",
+        "label": "Description",
+        "default": "Two tubs. Save vs single."
+      },
+      {
+        "type": "text",
+        "id": "gf_offer_2_badge",
+        "label": "Badge"
+      },
+      {
+        "type": "header",
+        "content": "Variant 3 (3 tubs)"
+      },
+      {
+        "type": "text",
+        "id": "gf_offer_3_title",
+        "label": "Title",
+        "default": "Three-Pack"
+      },
+      {
+        "type": "text",
+        "id": "gf_offer_3_desc",
+        "label": "Description",
+        "default": "Best value. Stock the pantry."
+      },
+      {
+        "type": "text",
+        "id": "gf_offer_3_badge",
+        "label": "Badge",
+        "default": "Best value"
+      }
+    ]
   },
   {
     "name": "t:settings_schema.logo.name",

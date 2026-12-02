@@ -1,0 +1,240 @@
+{%- comment -%}
+  GlowForm header: logo, in-page anchor nav, CTA that becomes "Add · price" after scroll,
+  account + cart (cart drawer compatible: #cart-icon-bubble).
+{%- endcomment -%}
+{%- capture nav_links -%}
+  {%- for block in section.blocks -%}
+    {%- if block.type == 'link' and block.settings.label != blank -%}
+      <li {{ block.shopify_attributes }}><a href="{{ block.settings.href | default: '#' }}">{{ block.settings.label | escape }}</a></li>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+
+<header class="gf-header">
+  <div class="gf-container gf-header__inner">
+    {%- if nav_links != blank -%}
+      <details class="gf-menu" data-gf-menu>
+        <summary class="gf-icon-btn" aria-label="{{ 'sections.header.menu' | t }}">
+          <span class="svg-wrapper icon-hamburger">{{- 'icon-hamburger.svg' | inline_asset_content -}}</span>
+          <span class="svg-wrapper icon-close">{{- 'icon-close.svg' | inline_asset_content -}}</span>
+        </summary>
+        <nav class="gf-menu__panel" aria-label="{{ 'sections.header.menu' | t }}">
+          <ul>
+            {{- nav_links -}}
+          </ul>
+          <a class="gf-btn gf-btn--block" href="{{ section.settings.cta_link | default: '/#buy' }}">
+            {{- section.settings.cta_label -}}
+          </a>
+        </nav>
+      </details>
+    {%- endif -%}
+
+    <a href="{{ routes.root_url }}" class="gf-header__logo" aria-label="{{ shop.name | escape }} home">
+      {%- if settings.logo != blank -%}
+        {%- assign logo_height = settings.logo_width | divided_by: settings.logo.aspect_ratio | round -%}
+        {{
+          settings.logo
+          | image_url: width: 600
+          | image_tag:
+            width: settings.logo_width,
+            height: logo_height,
+            alt: shop.name,
+            widths: '150, 300, 450, 600',
+            sizes: '(min-width: 990px) 150px, 120px',
+            preload: true
+        }}
+      {%- else -%}
+        {%- render 'gf-logo' -%}
+      {%- endif -%}
+    </a>
+
+    {%- if nav_links != blank -%}
+      <nav class="gf-header__nav" aria-label="{{ 'sections.header.menu' | t }}">
+        <ul>
+          {{- nav_links -}}
+        </ul>
+      </nav>
+    {%- endif -%}
+
+    <div class="gf-header__actions">
+      <a
+        href="{{ section.settings.cta_link | default: '/#buy' }}"
+        class="gf-btn gf-btn--sm gf-header__cta"
+        data-gf-header-cta
+      >
+        <span data-state="shop">{{ section.settings.cta_label }}</span>
+        <span data-state="add">
+          {{- section.settings.cta_add_label }} · <span data-gf-header-price></span>
+        </span>
+      </a>
+      {%- if shop.customer_accounts_enabled -%}
+        <a href="{{ routes.account_url }}" class="gf-icon-btn gf-header__account">
+          <span class="svg-wrapper">{{- 'icon-account.svg' | inline_asset_content -}}</span>
+          <span class="gf-visually-hidden">
+            Account
+          </span>
+        </a>
+      {%- endif -%}
+      <a href="{{ routes.cart_url }}" class="gf-icon-btn" id="cart-icon-bubble">
+        {%- if cart == empty -%}
+          <span class="svg-wrapper">{{ 'icon-cart-empty.svg' | inline_asset_content }}</span>
+        {%- else -%}
+          <span class="svg-wrapper">{{ 'icon-cart.svg' | inline_asset_content }}</span>
+        {%- endif -%}
+        <span class="visually-hidden">{{ 'templates.cart.cart' | t }}</span>
+        {%- if cart != empty -%}
+          <div class="cart-count-bubble">
+            {%- if cart.item_count < 100 -%}
+              <span aria-hidden="true">{{ cart.item_count }}</span>
+            {%- endif -%}
+            <span class="visually-hidden">{{ 'sections.header.cart_count' | t: count: cart.item_count }}</span>
+          </div>
+        {%- endif -%}
+      </a>
+    </div>
+  </div>
+</header>
+
+{%- if settings.cart_type == 'notification' -%}
+  {%- render 'cart-notification', color_scheme: 'scheme-1', desktop_menu_type: 'dropdown' -%}
+{%- endif -%}
+
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": {{ section.settings.legal_name | default: shop.name | json }},
+    "url": {{ request.origin | json }},
+    "logo": {% if settings.logo %}{{ settings.logo | image_url: width: 600 | prepend: 'https:' | json }}{% else %}{{ 'gf-logo.svg' | asset_url | prepend: 'https:' | json }}{% endif %},
+    {%- if section.settings.email != blank %}
+    "email": {{ section.settings.email | json }},
+    {%- endif %}
+    {%- if section.settings.street != blank %}
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": {{ section.settings.street | json }},
+      "addressLocality": {{ section.settings.city | json }},
+      "addressRegion": {{ section.settings.region | json }},
+      "postalCode": {{ section.settings.postal_code | json }},
+      "addressCountry": {{ section.settings.country | json }}
+    },
+    {%- endif %}
+    {%- liquid
+      assign social = settings.social_instagram_link | append: '|' | append: settings.social_tiktok_link | append: '|' | append: settings.social_youtube_link | append: '|' | append: settings.social_facebook_link | append: '|' | append: settings.social_twitter_link | append: '|' | append: settings.social_pinterest_link
+      assign social = social | split: '|'
+      assign first = true
+    -%}
+    "sameAs": [
+      {%- for link in social -%}
+        {%- if link != blank -%}
+          {%- unless first %},{% endunless %}{{ link | json }}
+          {%- assign first = false -%}
+        {%- endif -%}
+      {%- endfor -%}
+    ]
+  }
+</script>
+
+{% schema %}
+{
+  "name": "GF Header",
+  "class": "gf-header-section",
+  "enabled_on": {
+    "groups": ["header"]
+  },
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Call to action"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Button label",
+      "default": "Shop"
+    },
+    {
+      "type": "text",
+      "id": "cta_add_label",
+      "label": "Button label after scrolling",
+      "info": "Shown with the current price, e.g. \"Add · $49.99\". Clicking it adds the selected option to the cart.",
+      "default": "Add"
+    },
+    {
+      "type": "text",
+      "id": "cta_link",
+      "label": "Button link",
+      "info": "Use /#buy to jump to the buy box on the homepage.",
+      "default": "/#buy"
+    },
+    {
+      "type": "header",
+      "content": "Business details (SEO)"
+    },
+    {
+      "type": "text",
+      "id": "legal_name",
+      "label": "Company name",
+      "default": "GlowForm Inc"
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "label": "Contact email",
+      "default": "info@glowform.store"
+    },
+    {
+      "type": "text",
+      "id": "street",
+      "label": "Street address",
+      "default": "10900 NE 8th St"
+    },
+    {
+      "type": "text",
+      "id": "city",
+      "label": "City",
+      "default": "Bellevue"
+    },
+    {
+      "type": "text",
+      "id": "region",
+      "label": "State",
+      "default": "WA"
+    },
+    {
+      "type": "text",
+      "id": "postal_code",
+      "label": "ZIP",
+      "default": "98004"
+    },
+    {
+      "type": "text",
+      "id": "country",
+      "label": "Country",
+      "default": "US"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Nav link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "FAQ"
+        },
+        {
+          "type": "text",
+          "id": "href",
+          "label": "Link",
+          "info": "Homepage sections: /#science, /#vs-whey, /#learn, /#faq. Any URL also works.",
+          "default": "/#faq"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

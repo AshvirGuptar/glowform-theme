@@ -1,3 +1,24 @@
+# License
+
+This theme has two parts with different terms.
+
+## 1. GlowForm additions
+
+Copyright (c) 2026 GlowForm Inc. All rights reserved.
+
+The GlowForm brand assets and customizations in this repository are proprietary to GlowForm Inc
+and may not be copied, modified, or distributed without written permission. This includes the
+logo, icon, product photography, fonts configuration, copy, and every file whose name starts with
+`gf-`. "GlowForm" and the GlowForm logo are trademarks of GlowForm Inc.
+
+The bundled Cormorant Garamond font (`assets/gf-cormorant-garamond-italic-600.woff2`) is licensed
+separately under the [SIL Open Font License 1.1](https://openfontlicense.org).
+
+## 2. Dawn theme (Shopify)
+
+This theme is built on Dawn. The original Dawn code, and the Dawn-derived portions of modified
+files, are provided under the following license, which must be kept with the software:
+
 Copyright (c) 2021-present Shopify Inc.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, sell and/or create derivative works of the Software or any part thereof, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:

@@ -1,0 +1,566 @@
+{%- comment -%}
+  GlowForm buy box — used on BOTH the homepage and the product template so they stay in sync.
+  On the product template it uses the current product; elsewhere it uses the product picked
+  in this section or in Theme settings → GlowForm.
+{%- endcomment -%}
+{%- liquid
+  assign gf_product = product
+  if gf_product == blank
+    assign gf_product = section.settings.product | default: settings.gf_product
+  endif
+  if gf_product == blank
+    assign gf_product = collections.all.products.first
+  endif
+
+  assign v1 = gf_product.variants.first
+  assign has_sub = false
+  if settings.gf_enable_subscription and v1.selling_plan_allocations.size > 0
+    assign has_sub = true
+  endif
+  assign default_key = settings.gf_default_offer | default: 'subscribe'
+  if default_key == 'subscribe' and has_sub == false
+    assign default_key = 'single'
+  endif
+
+  assign start_variant = v1
+  assign start_plan = ''
+  assign start_price = v1.price
+  assign start_compare = v1.compare_at_price | default: 0
+  assign start_title = settings.gf_offer_1_title
+  assign start_plan_name = ''
+  if default_key == 'subscribe'
+    assign alloc = v1.selling_plan_allocations.first
+    assign start_plan = alloc.selling_plan.id
+    assign start_plan_name = alloc.selling_plan.name
+    assign start_price = alloc.price
+    assign start_compare = alloc.compare_at_price | default: v1.price
+    if v1.compare_at_price > start_compare
+      assign start_compare = v1.compare_at_price
+    endif
+    assign start_title = settings.gf_offer_sub_title
+  endif
+
+  assign heading_tag = 'h2'
+  if request.page_type == 'product'
+    assign heading_tag = 'h1'
+  endif
+
+  assign rating = gf_product.metafields.reviews.rating.value
+  assign rating_count = gf_product.metafields.reviews.rating_count.value
+  assign form_id = 'GFBuyForm-' | append: section.id
+-%}
+
+<gf-buy-box
+  class="gf-buy"
+  id="{{ section.settings.anchor | default: 'buy' | handleize }}"
+  data-gf-buybox
+  data-money-format="{{ shop.money_format | escape }}"
+>
+  {%- if gf_product == blank -%}
+    <div class="gf-container">
+      <p class="gf-lede">Choose your product in Theme settings → GlowForm to show the buy box.</p>
+    </div>
+  {%- else -%}
+    <div class="gf-container gf-buy__grid">
+      {%- comment -%} Gallery {%- endcomment -%}
+      <div class="gf-gallery">
+        <div class="gf-gallery__track" data-gf-track tabindex="0" aria-label="{{ gf_product.title | escape }} images">
+          {%- assign image_count = 0 -%}
+          {%- for media in gf_product.media -%}
+            {%- if media.media_type == 'image' or media.preview_image -%}
+              {%- assign image_count = image_count | plus: 1 -%}
+              <figure class="gf-gallery__slide">
+                {%- liquid
+                  assign loading = 'lazy'
+                  if forloop.first and request.page_type == 'product'
+                    assign loading = 'eager'
+                  endif
+                -%}
+                {{
+                  media.preview_image
+                  | image_url: width: 1400
+                  | image_tag:
+                    widths: '400, 600, 800, 1000, 1200, 1400',
+                    sizes: '(min-width: 1280px) 600px, (min-width: 990px) 50vw, 100vw',
+                    loading: loading,
+                    alt: media.alt | default: gf_product.title
+                }}
+              </figure>
+            {%- endif -%}
+          {%- endfor -%}
+          {%- if image_count == 0 -%}
+            {%- assign fallback = 'gf-tub-front.webp,gf-tub-powder.webp,gf-tub-duo.webp,gf-real-kitchen.webp,gf-real-plant.webp' | split: ',' -%}
+            {%- for file in fallback -%}
+              <figure class="gf-gallery__slide">
+                <img
+                  src="{{ file | asset_url }}"
+                  width="1400"
+                  height="1400"
+                  style="object-fit:cover"
+                  loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+                  alt="GlowForm Skin-Safe Protein, chocolate"
+                >
+              </figure>
+            {%- endfor -%}
+          {%- endif -%}
+        </div>
+
+        {%- if image_count > 1 or image_count == 0 -%}
+          <ul class="gf-gallery__thumbs" aria-label="Choose image">
+            {%- if image_count > 1 -%}
+              {%- assign thumb_index = 0 -%}
+              {%- for media in gf_product.media -%}
+                {%- if media.media_type == 'image' or media.preview_image -%}
+                  <li>
+                    <button
+                      type="button"
+                      data-gf-thumb="{{ thumb_index }}"
+                      aria-current="{% if thumb_index == 0 %}true{% else %}false{% endif %}"
+                      aria-label="Show image {{ thumb_index | plus: 1 }}"
+                    >
+                      {{
+                        media.preview_image
+                        | image_url: width: 240
+                        | image_tag: loading: 'lazy', alt: '', sizes: '110px', widths: '120, 240'
+                      }}
+                    </button>
+                  </li>
+                  {%- assign thumb_index = thumb_index | plus: 1 -%}
+                {%- endif -%}
+              {%- endfor -%}
+            {%- else -%}
+              {%- for file in fallback -%}
+                <li>
+                  <button
+                    type="button"
+                    data-gf-thumb="{{ forloop.index0 }}"
+                    aria-current="{% if forloop.first %}true{% else %}false{% endif %}"
+                    aria-label="Show image {{ forloop.index }}"
+                  >
+                    <img src="{{ file | asset_url }}" width="240" height="240" loading="lazy" alt="">
+                  </button>
+                </li>
+              {%- endfor -%}
+            {%- endif -%}
+          </ul>
+        {%- endif -%}
+      </div>
+
+      {%- comment -%} Info {%- endcomment -%}
+      <div class="gf-buy__info">
+        {%- if section.settings.eyebrow != blank -%}
+          <span class="gf-eyebrow">{{ section.settings.eyebrow | escape }}</span>
+        {%- endif -%}
+        <{{ heading_tag }} class="gf-buy__title">{{ gf_product.title | escape }}</{{ heading_tag }}>
+        {%- if section.settings.subtitle != blank -%}
+          <p class="gf-buy__sub">{{ section.settings.subtitle | escape }}</p>
+        {%- endif -%}
+
+        {%- if rating != blank and rating_count > 0 -%}
+          {%- assign rating_value = rating.rating | round: 1 -%}
+          <div class="gf-rating gf-buy__rating">
+            <span class="gf-rating__stars" style="--gf-rating: {{ rating_value }};" aria-hidden="true"></span>
+            <span
+              ><strong>{{ rating_value }}</strong> · {{ rating_count }} reviews
+              <span class="gf-visually-hidden">Rated {{ rating_value }} out of {{ rating.scale_max }}</span></span
+            >
+          </div>
+        {%- endif -%}
+
+        <div class="gf-price gf-price--xl gf-buy__price" aria-live="polite">
+          <span class="gf-price__now" data-gf-price>{{ start_price | money }}</span>
+          <s class="gf-price__was" data-gf-compare {% unless start_compare > start_price %}hidden{% endunless %}>
+            {%- if start_compare > start_price %}{{ start_compare | money }}{% endif -%}
+          </s>
+          <span class="gf-save" data-gf-save {% unless start_compare > start_price %}hidden{% endunless %}>
+            {%- if start_compare > start_price -%}
+              Save {{ start_compare | minus: start_price | money }}
+            {%- endif -%}
+          </span>
+        </div>
+
+        {%- if section.settings.description != blank -%}
+          <div class="gf-buy__desc">{{ section.settings.description }}</div>
+        {%- elsif gf_product.description != blank -%}
+          <div class="gf-buy__desc"><p>{{ gf_product.description | strip_html | truncatewords: 40 }}</p></div>
+        {%- endif -%}
+
+        <fieldset class="gf-options">
+          <legend>{{ section.settings.options_label | escape }}</legend>
+          {%- render 'gf-offers',
+            product: gf_product,
+            style: 'radios',
+            section_id: section.id,
+            default_key: default_key
+          -%}
+        </fieldset>
+
+        <product-form class="gf-buy__form" data-hide-errors="false">
+          {%- form 'product',
+            gf_product,
+            id: form_id,
+            novalidate: 'novalidate',
+            data-type: 'add-to-cart-form',
+            data-gf-buy-form: ''
+          -%}
+            <input type="hidden" name="id" value="{{ start_variant.id }}">
+            <input
+              type="hidden"
+              name="selling_plan"
+              value="{{ start_plan }}"
+              {% if start_plan == blank %}
+                disabled
+              {% endif %}
+            >
+            <div class="gf-buy__actions" data-gf-actions>
+              <div class="gf-qty">
+                <button type="button" data-gf-qty="-1" aria-label="{{ 'products.product.quantity.decrease' | t: product: gf_product.title | escape }}">
+                  &minus;
+                </button>
+                <label class="gf-visually-hidden" for="GFQty-{{ section.id }}">
+                  {{- 'products.product.quantity.label' | t -}}
+                </label>
+                <input
+                  id="GFQty-{{ section.id }}"
+                  type="number"
+                  name="quantity"
+                  value="1"
+                  min="1"
+                  max="99"
+                  inputmode="numeric"
+                >
+                <button type="button" data-gf-qty="1" aria-label="{{ 'products.product.quantity.increase' | t: product: gf_product.title | escape }}">
+                  +
+                </button>
+              </div>
+              <button
+                type="submit"
+                name="add"
+                class="gf-btn product-form__submit"
+                {% unless start_variant.available %}
+                  disabled
+                {% endunless %}
+              >
+                <span>
+                  {%- if start_variant.available -%}
+                    {{ section.settings.button_label | escape }} · <span data-gf-total>{{ start_price | money }}</span>
+                  {%- else -%}
+                    {{ 'products.product.sold_out' | t }}
+                  {%- endif -%}
+                </span>
+                {%- render 'loading-spinner' -%}
+              </button>
+            </div>
+            <div class="product-form__error-message-wrapper gf-form-error" role="alert" hidden>
+              <span class="product-form__error-message"></span>
+            </div>
+          {%- endform -%}
+        </product-form>
+
+        {%- if has_sub -%}
+          <p class="gf-sub-note" data-gf-sub-note {% if start_plan == blank %}hidden{% endif %}>
+            <span data-gf-plan-name>{{ start_plan_name }}</span> · Auto-renews, skip or cancel anytime.
+            {%- if shop.subscription_policy != blank %}
+              <a href="{{ shop.subscription_policy.url }}">Subscription policy</a>
+            {%- endif -%}
+          </p>
+        {%- endif -%}
+
+        {%- if section.settings.guarantee_title != blank -%}
+          <div class="gf-guarantee">
+            <span class="gf-guarantee__icon" aria-hidden="true">&#10022;</span>
+            <div>
+              <strong>{{ section.settings.guarantee_title | escape }}</strong>
+              <p>{{ section.settings.guarantee_text | escape }}</p>
+            </div>
+          </div>
+        {%- endif -%}
+
+        {%- assign ticks = section.blocks | where: 'type', 'tick' -%}
+        {%- if ticks.size > 0 -%}
+          <ul class="gf-ticks">
+            {%- for block in ticks -%}
+              <li {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+
+        <div class="gf-accordions">
+          {%- for block in section.blocks -%}
+            {%- case block.type -%}
+              {%- when 'accordion' -%}
+                <details class="gf-accordion" {{ block.shopify_attributes }}>
+                  <summary>{{ block.settings.title | escape }}</summary>
+                  <div class="gf-accordion__body">{{ block.settings.content }}</div>
+                </details>
+              {%- when 'facts' -%}
+                <details class="gf-accordion" {{ block.shopify_attributes }}>
+                  <summary>{{ block.settings.title | escape }}</summary>
+                  <div class="gf-accordion__body">
+                    <table class="gf-facts">
+                      <caption>Supplement Facts</caption>
+                      <tbody>
+                        <tr>
+                          <th scope="row">Serving size</th>
+                          <td>{{ block.settings.serving_size | escape }}</td>
+                        </tr>
+                        <tr>
+                          <th scope="row">Servings per container</th>
+                          <td>{{ block.settings.servings | escape }}</td>
+                        </tr>
+                        <tr class="gf-facts__thick">
+                          <th scope="row"><strong>Calories</strong></th>
+                          <td><strong>{{ block.settings.calories | escape }}</strong></td>
+                        </tr>
+                        <tr>
+                          <th scope="row"><strong>Protein</strong></th>
+                          <td><strong>{{ block.settings.protein | escape }}</strong></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                    {%- if block.settings.note != blank -%}
+                      <div style="margin-top:1.2rem">{{ block.settings.note }}</div>
+                    {%- endif -%}
+                  </div>
+                </details>
+              {%- when '@app' -%}
+                {% render block %}
+            {%- endcase -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+
+    {%- comment -%} Sticky add-to-cart (synced with the selection above) {%- endcomment -%}
+    {%- if section.settings.show_sticky -%}
+      <div class="gf-sticky" data-gf-sticky inert role="region" aria-label="Quick add to cart">
+        {%- if section.settings.sticky_visual == 'icon' -%}
+          <div class="gf-sticky__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z" fill="currentColor"/></svg>
+          </div>
+        {%- else -%}
+          <div class="gf-sticky__thumb">
+            {%- if gf_product.featured_media != blank -%}
+              {{
+                gf_product.featured_media.preview_image
+                | image_url: width: 160
+                | image_tag: loading: 'lazy', alt: '', widths: '80, 160', sizes: '64px'
+              }}
+            {%- else -%}
+              <img src="{{ 'gf-tub-front.webp' | asset_url }}" width="160" height="160" loading="lazy" alt="">
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+        <div class="gf-sticky__text">
+          <p class="gf-sticky__title">{{ gf_product.title | escape }}</p>
+          <p class="gf-sticky__meta">
+            <strong data-gf-price>{{ start_price | money }}</strong>
+            <s data-gf-compare {% unless start_compare > start_price %}hidden{% endunless %}>
+              {%- if start_compare > start_price %}{{ start_compare | money }}{% endif -%}
+            </s>
+            <span class="gf-sticky__detail">
+              · <span data-gf-offer-title>{{ start_title }}</span>
+              {%- if section.settings.sticky_status != blank %} · {{ section.settings.sticky_status | escape }}{% endif -%}
+              {%- if section.settings.sticky_show_qty %} · Qty <span data-gf-qty-display>1</span>{% endif -%}
+            </span>
+          </p>
+        </div>
+        {%- if section.settings.sticky_show_qty -%}
+          <div class="gf-qty gf-qty--sm">
+            <button type="button" data-gf-qty="-1" aria-label="{{ 'products.product.quantity.decrease' | t: product: gf_product.title | escape }}">&minus;</button>
+            <span data-gf-qty-display style="min-width:2.4rem;text-align:center;font-weight:600">1</span>
+            <button type="button" data-gf-qty="1" aria-label="{{ 'products.product.quantity.increase' | t: product: gf_product.title | escape }}">+</button>
+          </div>
+        {%- endif -%}
+        <button type="submit" form="{{ form_id }}" class="gf-btn" data-gf-sticky-submit>
+          <span>{{ section.settings.sticky_label | escape }}</span>
+          {%- render 'gf-icon', name: 'arrow' -%}
+        </button>
+      </div>
+    {%- endif -%}
+
+    <script type="application/ld+json">
+      {{ gf_product | structured_data }}
+    </script>
+  {%- endif -%}
+</gf-buy-box>
+
+{% schema %}
+{
+  "name": "GF Buy box",
+  "class": "gf-buy-section",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product",
+      "info": "Only used outside the product page. Leave blank to use Theme settings → GlowForm."
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor ID",
+      "info": "Buttons link here with /#buy.",
+      "default": "buy"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Chocolate · 21g plant protein · 29.4oz (833g)"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Short description",
+      "info": "Leave blank to use the start of the product description.",
+      "default": "<p>Finally, a protein you can take every day without your skin paying the price. Plant-based, dairy-free, sweetened only with stevia.</p>"
+    },
+    {
+      "type": "text",
+      "id": "options_label",
+      "label": "Options heading",
+      "default": "Choose your plan"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Add to cart label",
+      "default": "Add to Cart"
+    },
+    {
+      "type": "text",
+      "id": "guarantee_title",
+      "label": "Guarantee title",
+      "default": "60 Day Skin-Safe Guarantee"
+    },
+    {
+      "type": "text",
+      "id": "guarantee_text",
+      "label": "Guarantee text",
+      "default": "If you don't love it, we'll refund every penny."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sticky",
+      "label": "Show sticky add-to-cart bar",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "sticky_label",
+      "label": "Sticky bar button label",
+      "default": "Add to Cart"
+    },
+    {
+      "type": "select",
+      "id": "sticky_visual",
+      "label": "Sticky bar image",
+      "options": [
+        { "value": "icon", "label": "Sparkle icon" },
+        { "value": "product", "label": "Product photo" }
+      ],
+      "default": "icon"
+    },
+    {
+      "type": "text",
+      "id": "sticky_status",
+      "label": "Sticky bar status text",
+      "info": "Shown after the plan name, e.g. \"Restocked\". Leave blank to hide.",
+      "default": "Restocked"
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky_show_qty",
+      "label": "Show quantity in sticky bar",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tick",
+      "name": "Checkmark line",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Free shipping with every subscription order"
+        }
+      ]
+    },
+    {
+      "type": "accordion",
+      "name": "Accordion",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Ingredients"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content"
+        }
+      ]
+    },
+    {
+      "type": "facts",
+      "name": "Supplement facts",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Nutrition"
+        },
+        {
+          "type": "text",
+          "id": "serving_size",
+          "label": "Serving size",
+          "default": "2 scoops (34.7g)"
+        },
+        {
+          "type": "text",
+          "id": "servings",
+          "label": "Servings per container",
+          "default": "24"
+        },
+        {
+          "type": "text",
+          "id": "calories",
+          "label": "Calories",
+          "default": "110"
+        },
+        {
+          "type": "text",
+          "id": "protein",
+          "label": "Protein",
+          "default": "21g"
+        },
+        {
+          "type": "richtext",
+          "id": "note",
+          "label": "Note"
+        }
+      ]
+    },
+    {
+      "type": "@app"
+    }
+  ],
+  "presets": [
+    {
+      "name": "GF Buy box"
+    }
+  ]
+}
+{% endschema %}

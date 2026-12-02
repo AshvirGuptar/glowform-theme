@@ -1,0 +1,208 @@
+{%- liquid
+  assign gf_product = section.settings.product | default: settings.gf_product
+  if gf_product == blank
+    assign gf_product = collections.all.products.first
+  endif
+
+  assign v1 = gf_product.variants.first
+  assign default_variant = v1
+  assign default_plan = ''
+  assign default_price = v1.price
+  if settings.gf_default_offer == 'subscribe' and settings.gf_enable_subscription and v1.selling_plan_allocations.size > 0
+    assign default_plan = v1.selling_plan_allocations.first.selling_plan.id
+    assign default_price = v1.selling_plan_allocations.first.price
+  endif
+
+  assign rating = gf_product.metafields.reviews.rating.value
+  assign rating_count = gf_product.metafields.reviews.rating_count.value
+-%}
+
+<section class="gf-hero" data-gf-hero>
+  <div class="gf-container gf-hero__grid">
+    <div class="gf-hero__copy">
+      {%- if section.settings.pill != blank -%}
+        <span class="gf-pill"><span class="gf-pill__dot" aria-hidden="true"></span>{{ section.settings.pill | escape }}</span>
+      {%- endif -%}
+
+      <h1 class="gf-h1">
+        {{- section.settings.heading | escape -}}
+        {%- if section.settings.heading_accent != blank %}
+          <span class="gf-accent{% if section.settings.squiggle %} gf-accent--squiggle{% endif %}">
+            {{- section.settings.heading_accent | escape -}}
+          </span>
+        {%- endif -%}
+      </h1>
+
+      {%- if section.settings.text != blank -%}
+        <div class="gf-lede">{{ section.settings.text }}</div>
+      {%- endif -%}
+
+      <div class="gf-hero__ctas">
+        <a href="{{ section.settings.primary_link | default: '#buy' }}" class="gf-btn gf-btn--lg">
+          <span>{{ section.settings.primary_label | escape }}</span>
+          {%- render 'gf-icon', name: 'arrow' -%}
+        </a>
+        {%- if section.settings.show_quick_add and gf_product != blank -%}
+          {%- capture quick_label -%}{{ section.settings.quick_add_label | escape }} · {{ default_price | money }}{%- endcapture -%}
+          {%- capture form_id -%}GFHeroAdd-{{ section.id }}{%- endcapture -%}
+          {%- render 'gf-add-form',
+            product: gf_product,
+            variant: default_variant,
+            selling_plan: default_plan,
+            form_id: form_id,
+            label: quick_label,
+            button_class: 'gf-btn--lg gf-btn--outline',
+            arrow: true
+          -%}
+        {%- endif -%}
+      </div>
+
+      {%- if rating != blank and rating_count > 0 -%}
+        {%- assign rating_value = rating.rating | round: 1 -%}
+        <div class="gf-rating">
+          <span class="gf-rating__stars" style="--gf-rating: {{ rating_value }};" aria-hidden="true"></span>
+          <span>
+            <strong>{{ rating_value }}</strong> · {{ rating_count }} reviews
+            <span class="gf-visually-hidden">Rated {{ rating_value }} out of {{ rating.scale_max }}</span>
+          </span>
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="gf-hero__media">
+      <div class="gf-media-card">
+        {%- if section.settings.image != blank -%}
+          {{
+            section.settings.image
+            | image_url: width: 1400
+            | image_tag:
+              widths: '400, 600, 800, 1000, 1200, 1400',
+              sizes: '(min-width: 1280px) 560px, (min-width: 990px) 44vw, 100vw',
+              loading: 'eager',
+              fetchpriority: 'high',
+              alt: section.settings.image.alt | default: gf_product.title
+          }}
+        {%- elsif gf_product.featured_media != blank -%}
+          {{
+            gf_product.featured_media
+            | image_url: width: 1400
+            | image_tag:
+              widths: '400, 600, 800, 1000, 1200, 1400',
+              sizes: '(min-width: 1280px) 560px, (min-width: 990px) 44vw, 100vw',
+              loading: 'eager',
+              fetchpriority: 'high',
+              alt: gf_product.featured_media.alt | default: gf_product.title
+          }}
+        {%- else -%}
+          <img
+            src="{{ 'gf-tub-front.webp' | asset_url }}"
+            width="1400"
+            height="1400"
+            alt="GlowForm Skin-Safe Protein tub, chocolate"
+            fetchpriority="high"
+          >
+        {%- endif -%}
+      </div>
+      {%- if section.settings.float_title != blank -%}
+        <div class="gf-hero__float">
+          <span class="gf-hero__float-icon">{% render 'gf-icon', name: 'sparkle' %}</span>
+          <span><strong>{{ section.settings.float_title | escape }}</strong>{{ section.settings.float_text | escape }}</span>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "GF Hero",
+  "class": "gf-hero-section",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product",
+      "info": "Leave blank to use the product chosen in Theme settings → GlowForm."
+    },
+    {
+      "type": "text",
+      "id": "pill",
+      "label": "Status pill",
+      "default": "Restocked · Ships today"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Finally. A Protein That Works With Your"
+    },
+    {
+      "type": "text",
+      "id": "heading_accent",
+      "label": "Heading accent word",
+      "info": "Shown in blue italic after the heading.",
+      "default": "Skin."
+    },
+    {
+      "type": "checkbox",
+      "id": "squiggle",
+      "label": "Gold squiggle under accent",
+      "default": true
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Subheading",
+      "default": "<p>Plant-based, dairy-free protein for people who care about what goes in, and what shows up on, their skin. No whey, no dairy, no breakouts.</p>"
+    },
+    {
+      "type": "text",
+      "id": "primary_label",
+      "label": "Primary button label",
+      "default": "Shop Now · Restocked"
+    },
+    {
+      "type": "text",
+      "id": "primary_link",
+      "label": "Primary button link",
+      "default": "#buy"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quick_add",
+      "label": "Show one-click Quick Add button",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "quick_add_label",
+      "label": "Quick Add label",
+      "info": "Price is added automatically. Adds the default offer (Theme settings → GlowForm).",
+      "default": "Quick Add"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image",
+      "info": "Defaults to the product's featured image."
+    },
+    {
+      "type": "text",
+      "id": "float_title",
+      "label": "Floating card title",
+      "default": "21g plant protein"
+    },
+    {
+      "type": "text",
+      "id": "float_text",
+      "label": "Floating card text",
+      "default": "Fava bean + fermented yeast"
+    }
+  ],
+  "presets": [
+    {
+      "name": "GF Hero"
+    }
+  ]
+}
+{% endschema %}

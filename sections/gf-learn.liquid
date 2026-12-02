@@ -1,0 +1,131 @@
+{%- comment -%}
+  "Learn" — shows the latest posts from a blog (great for SEO) and falls back to the
+  hand-written cards (blocks) until the blog has articles.
+{%- endcomment -%}
+{%- liquid
+  assign learn_blog = section.settings.blog
+  assign use_blog = false
+  if learn_blog != blank and learn_blog.articles_count > 0
+    assign use_blog = true
+  endif
+-%}
+<section class="gf-section{% if section.settings.tint %} gf-section--tint{% endif %}" id="{{ section.settings.anchor | default: 'learn' | handleize }}">
+  <div class="gf-container">
+    <div class="gf-section-head">
+      {%- if section.settings.eyebrow != blank -%}
+        <span class="gf-eyebrow">{{ section.settings.eyebrow | escape }}</span>
+      {%- endif -%}
+      <h2 class="gf-h2">{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.text != blank -%}
+        <div class="gf-lede">{{ section.settings.text }}</div>
+      {%- endif -%}
+    </div>
+
+    <div class="gf-cards">
+      {%- if use_blog -%}
+        {%- for article in learn_blog.articles limit: 3 -%}
+          <a class="gf-card" href="{{ article.url }}">
+            {%- if article.image -%}
+              <div class="gf-card__media">
+                {{
+                  article.image
+                  | image_url: width: 900
+                  | image_tag:
+                    loading: 'lazy',
+                    widths: '400, 600, 900',
+                    sizes: '(min-width: 990px) 380px, (min-width: 750px) 33vw, 100vw',
+                    alt: article.image.alt | default: article.title
+                }}
+              </div>
+            {%- endif -%}
+            <div class="gf-card__body">
+              <h3 class="gf-h3">{{ article.title | escape }}</h3>
+              <p class="gf-card__text">{{ article.excerpt_or_content | strip_html | truncatewords: 26 }}</p>
+              <span class="gf-card__link">Read the article →</span>
+            </div>
+          </a>
+        {%- endfor -%}
+      {%- else -%}
+        {%- for block in section.blocks -%}
+          {%- if block.settings.link != blank -%}
+            <a class="gf-card" href="{{ block.settings.link }}" {{ block.shopify_attributes }}>
+          {%- else -%}
+            <div class="gf-card" {{ block.shopify_attributes }}>
+          {%- endif -%}
+          {%- if section.settings.show_images -%}
+            <div class="gf-card__media">
+              {%- if block.settings.image != blank -%}
+                {{
+                  block.settings.image
+                  | image_url: width: 900
+                  | image_tag:
+                    loading: 'lazy',
+                    widths: '400, 600, 900',
+                    sizes: '(min-width: 990px) 380px, (min-width: 750px) 33vw, 100vw',
+                    alt: block.settings.image.alt | default: block.settings.title
+                }}
+              {%- else -%}
+                {%- assign fallback_images = 'gf-lifestyle-scoop.webp,gf-real-kitchen.webp,gf-tub-duo.webp' | split: ',' -%}
+                {%- assign fallback_index = forloop.index0 | modulo: 3 -%}
+                <img
+                  src="{{ fallback_images[fallback_index] | asset_url }}"
+                  width="900"
+                  height="560"
+                  loading="lazy"
+                  alt="GlowForm Skin-Safe Protein"
+                >
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+          <div class="gf-card__body">
+            <span class="gf-card__num" aria-hidden="true">0{{ forloop.index }}</span>
+            <h3 class="gf-h3">{{ block.settings.title | escape }}</h3>
+            <div class="gf-card__text">{{ block.settings.text }}</div>
+            {%- if block.settings.link != blank -%}
+              <span class="gf-card__link">{{ block.settings.link_label | default: 'Learn more' | escape }} →</span>
+            {%- endif -%}
+          </div>
+          {%- if block.settings.link != blank -%}
+            </a>
+          {%- else -%}
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "GF Learn",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Anchor ID", "default": "learn" },
+    { "type": "checkbox", "id": "tint", "label": "Tinted background", "default": true },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Learn" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Skin starts in the gut." },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "checkbox", "id": "show_images", "label": "Show card images", "default": true },
+    {
+      "type": "blog",
+      "id": "blog",
+      "label": "Blog",
+      "info": "When this blog has posts, the latest 3 replace the cards below."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "title", "label": "Title", "default": "The gut-skin axis" },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Card text.</p>" },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "text", "id": "link_label", "label": "Link label", "default": "Learn more" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "GF Learn" }]
+}
+{% endschema %}

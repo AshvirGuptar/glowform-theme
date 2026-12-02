@@ -1746,40 +1746,85 @@ gf-buy-box,
   margin-bottom: 0;
 }
 
-/* Supplement facts */
+/* Supplement facts panel (mirrors the printed label) */
 .gf-facts {
-  width: 100%;
   max-width: 44rem;
+  padding: 0.8rem 1.2rem 1rem;
   border: 2px solid var(--gf-foreground);
-  border-collapse: collapse;
   color: var(--gf-foreground);
+  font-family: var(--gf-font-body);
   font-size: 1.4rem;
+  line-height: 1.35;
 }
 
-.gf-facts caption {
-  padding: 0.6rem 1rem;
-  border: 2px solid var(--gf-foreground);
-  border-bottom: 0;
-  font-family: var(--gf-font-display);
-  font-size: 2.4rem;
-  text-align: left;
+.gf-facts__title {
+  margin: 0;
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.gf-facts__serving {
+  margin: 0.4rem 0 0;
+  padding-bottom: 0.6rem;
+  border-bottom: 8px solid var(--gf-foreground);
+  font-size: 1.5rem;
+}
+
+.gf-facts table {
+  width: 100%;
+  border-collapse: collapse;
 }
 
 .gf-facts th,
 .gf-facts td {
-  padding: 0.6rem 1rem;
+  padding: 0.35rem 0;
+  border: 0;
   border-top: 1px solid var(--gf-foreground);
   font-weight: 400;
+  letter-spacing: 0;
   text-align: left;
+  box-shadow: none;
 }
 
-.gf-facts td:last-child {
+.gf-facts td {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.gf-facts td:nth-child(2) {
+  padding-right: 1.2rem;
+}
+
+.gf-facts thead th {
+  border-top: 0;
+  font-weight: 700;
+  font-size: 1.3rem;
   text-align: right;
 }
 
-.gf-facts .gf-facts__thick th,
-.gf-facts .gf-facts__thick td {
-  border-top-width: 6px;
+.gf-facts thead th:first-child {
+  text-align: left;
+}
+
+.gf-facts tbody tr:last-child th,
+.gf-facts tbody tr:last-child td {
+  border-bottom: 8px solid var(--gf-foreground);
+}
+
+.gf-facts__sub th {
+  padding-left: 1.6rem;
+}
+
+.gf-facts__note {
+  margin-top: 0.6rem;
+  font-size: 1.2rem;
+  line-height: 1.4;
+}
+
+.gf-facts__note p {
+  margin: 0;
 }
 
 /* ---------- Sticky add-to-cart bar ---------- */

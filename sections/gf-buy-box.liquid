@@ -326,30 +326,49 @@
                   <div class="gf-accordion__body">{{ block.settings.content }}</div>
                 </details>
               {%- when 'facts' -%}
+                {%- assign fact_rows = block.settings.rows | newline_to_br | split: '<br />' -%}
                 <details class="gf-accordion" {{ block.shopify_attributes }}>
                   <summary><span>{{ block.settings.title | escape }}</span><span class="gf-accordion__icon" aria-hidden="true"></span></summary>
                   <div class="gf-accordion__body">
-                    <table class="gf-facts">
-                      <caption>Supplement Facts</caption>
-                      <tbody>
-                        <tr>
-                          <th scope="row">Serving size</th>
-                          <td>{{ block.settings.serving_size | escape }}</td>
-                        </tr>
-                        <tr>
-                          <th scope="row">Servings per container</th>
-                          <td>{{ block.settings.servings | escape }}</td>
-                        </tr>
-                        <tr class="gf-facts__thick">
-                          <th scope="row"><strong>Calories</strong></th>
-                          <td><strong>{{ block.settings.calories | escape }}</strong></td>
-                        </tr>
-                        <tr>
-                          <th scope="row"><strong>Protein</strong></th>
-                          <td><strong>{{ block.settings.protein | escape }}</strong></td>
-                        </tr>
-                      </tbody>
-                    </table>
+                    <div class="gf-facts">
+                      <p class="gf-facts__title">Supplement Facts</p>
+                      <p class="gf-facts__serving">
+                        <strong>Servings Per Container:</strong> {{ block.settings.servings | escape }}<br>
+                        <strong>Serving Size:</strong> {{ block.settings.serving_size | escape }}
+                      </p>
+                      <table class="gf-facts__table">
+                        <thead>
+                          <tr>
+                            <th scope="col"><span class="gf-visually-hidden">Nutrient</span></th>
+                            <th scope="col">Amount Per Serving</th>
+                            <th scope="col">% Daily Value**</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {%- for raw in fact_rows -%}
+                            {%- assign row = raw | strip -%}
+                            {%- if row == blank -%}{%- continue -%}{%- endif -%}
+                            {%- liquid
+                              assign indent = false
+                              assign lead = row | slice: 0, 1
+                              if lead == '-'
+                                assign indent = true
+                                assign row = row | remove_first: '-' | strip
+                              endif
+                              assign cells = row | split: '|'
+                            -%}
+                            <tr{% if indent %} class="gf-facts__sub"{% endif %}>
+                              <th scope="row">{{ cells[0] | strip | escape }}</th>
+                              <td>{{ cells[1] | strip | escape }}</td>
+                              <td>{{ cells[2] | strip | escape }}</td>
+                            </tr>
+                          {%- endfor -%}
+                        </tbody>
+                      </table>
+                      {%- if block.settings.footnote != blank -%}
+                        <div class="gf-facts__note">{{ block.settings.footnote }}</div>
+                      {%- endif -%}
+                    </div>
                     {%- if block.settings.note != blank -%}
                       <div style="margin-top:1.2rem">{{ block.settings.note }}</div>
                     {%- endif -%}
@@ -581,41 +600,23 @@
       "name": "Supplement facts",
       "limit": 1,
       "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Nutrition" },
+        { "type": "text", "id": "servings", "label": "Servings per container", "default": "24" },
+        { "type": "text", "id": "serving_size", "label": "Serving size", "default": "2 scoops (34.7g)" },
         {
-          "type": "text",
-          "id": "title",
-          "label": "Title",
-          "default": "Nutrition"
-        },
-        {
-          "type": "text",
-          "id": "serving_size",
-          "label": "Serving size",
-          "default": "2 scoops (34.7g)"
-        },
-        {
-          "type": "text",
-          "id": "servings",
-          "label": "Servings per container",
-          "default": "24"
-        },
-        {
-          "type": "text",
-          "id": "calories",
-          "label": "Calories",
-          "default": "110"
-        },
-        {
-          "type": "text",
-          "id": "protein",
-          "label": "Protein",
-          "default": "21g"
+          "type": "textarea",
+          "id": "rows",
+          "label": "Rows",
+          "info": "One row per line: Name | Amount | % Daily Value. Start a line with - to indent it.",
+          "default": "Calories | 110 |\n- Calories From Fat | 15 |\nTotal Fat | 1.5 g | 2%\n- Saturated Fat | 1 g | 4%\nTotal Carbohydrates | 4 g | 1%\n- Dietary Fiber | 1 g | 4%\n- Total Sugars | 1 g | ***\nProtein | 21 g | ***\nVitamin D | 2 mcg | 11%\nIron | 1 mg | 6%\nPhosphorus | 18 mg | 1%\nMagnesium | 13 mg | 3%\nSodium | 190 mg | 8%\nPotassium | 105 mg | 2%"
         },
         {
           "type": "richtext",
-          "id": "note",
-          "label": "Note"
-        }
+          "id": "footnote",
+          "label": "Footnote",
+          "default": "<p>**The % Daily Value (DV) tells you how much a nutrient in a serving of food contributes to a diet. 2,000 calories a day are used for general nutrition advice.</p><p>***Daily Value (DV) not established.</p>"
+        },
+        { "type": "richtext", "id": "note", "label": "Note below the panel" }
       ]
     },
     {

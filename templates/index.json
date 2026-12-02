@@ -46,9 +46,9 @@
       "type": "gf-quick-shop",
       "settings": {
         "anchor": "shop",
-        "eyebrow": "Choose your plan",
+        "eyebrow": "Instant Add",
         "heading": "Pick your glow.",
-        "text": "<p>Every plan ships with our 60-Day Glow Guarantee.</p>"
+        "text": "<p>One tap adds it to your cart. Every option ships with our 60-Day Glow Guarantee.</p>"
       }
     },
     "science": {

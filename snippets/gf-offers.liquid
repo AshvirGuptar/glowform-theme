@@ -1,0 +1,165 @@
+{% doc %}
+  Renders GlowForm's purchase options straight from Shopify product data, so the homepage
+  quick-shop cards and the product buy box always show the same live prices.
+
+  Offer model (configure in Admin):
+    - Variant 1 (e.g. "1 Tub")  → "One-Time Purchase", plus "Subscribe & Save" when the variant
+      has a selling plan (Shopify Subscriptions app or any subscription app).
+    - Variant 2 (e.g. "2 Tubs") → "Bundle Pack (2)"
+    - Variant 3 (e.g. "3 Tubs") → "Three-Pack"
+  Titles, descriptions and badges live in Theme settings → GlowForm offers.
+
+  @param {product} product - The GlowForm product.
+  @param {string} style - 'cards' (quick shop) or 'radios' (buy box).
+  @param {string} section_id - Used to namespace form IDs and the radio group.
+  @param {string} [default_key] - Offer key to pre-select (radios only).
+{% enddoc %}
+{%- liquid
+  assign v1 = product.variants[0]
+  assign sub_alloc = nil
+  if settings.gf_enable_subscription and v1.selling_plan_allocations.size > 0
+    assign sub_alloc = v1.selling_plan_allocations.first
+  endif
+  assign servings = settings.gf_servings_per_tub | default: 24
+-%}
+{%- for i in (0..3) -%}
+  {%- liquid
+    assign offer_variant = nil
+    assign offer_plan = ''
+    assign offer_plan_name = ''
+    assign offer_key = ''
+    assign tubs = 1
+    case i
+      when 0
+        if sub_alloc
+          assign offer_variant = v1
+          assign offer_key = 'subscribe'
+          assign offer_plan = sub_alloc.selling_plan.id
+          assign offer_plan_name = sub_alloc.selling_plan.name
+          assign offer_price = sub_alloc.price
+          assign offer_compare = sub_alloc.compare_at_price | default: v1.price
+          if v1.compare_at_price > offer_compare
+            assign offer_compare = v1.compare_at_price
+          endif
+          assign offer_title = settings.gf_offer_sub_title
+          assign offer_desc = settings.gf_offer_sub_desc
+          assign offer_badge = settings.gf_offer_sub_badge
+        endif
+      when 1
+        assign offer_variant = v1
+        assign offer_key = 'single'
+        assign offer_title = settings.gf_offer_1_title | default: v1.title
+        assign offer_desc = settings.gf_offer_1_desc
+        assign offer_badge = settings.gf_offer_1_badge
+      when 2
+        if product.variants.size > 1
+          assign offer_variant = product.variants[1]
+          assign offer_key = 'bundle2'
+          assign tubs = 2
+          assign offer_title = settings.gf_offer_2_title | default: offer_variant.title
+          assign offer_desc = settings.gf_offer_2_desc
+          assign offer_badge = settings.gf_offer_2_badge
+        endif
+      when 3
+        if product.variants.size > 2
+          assign offer_variant = product.variants[2]
+          assign offer_key = 'bundle3'
+          assign tubs = 3
+          assign offer_title = settings.gf_offer_3_title | default: offer_variant.title
+          assign offer_desc = settings.gf_offer_3_desc
+          assign offer_badge = settings.gf_offer_3_badge
+        endif
+    endcase
+
+    if offer_variant == nil
+      continue
+    endif
+
+    if offer_key != 'subscribe'
+      assign offer_price = offer_variant.price
+      assign offer_compare = offer_variant.compare_at_price | default: 0
+    endif
+
+    assign total_servings = servings | times: tubs
+    assign per_serving = offer_price | divided_by: total_servings
+    assign badge_class = 'gf-badge--blue'
+    if offer_key == 'subscribe'
+      assign badge_class = 'gf-badge--gold'
+    endif
+  -%}
+
+  {%- if style == 'cards' -%}
+    <article class="gf-offer-card{% if offer_key == 'subscribe' %} gf-offer-card--featured{% endif %}">
+      <div class="gf-price">
+        <span class="gf-price__now">{{ offer_price | money }}</span>
+        {%- if offer_compare > offer_price -%}
+          <s class="gf-price__was"
+            ><span class="gf-visually-hidden">{{ 'products.product.price.regular_price' | t }}</span
+            >{{ offer_compare | money }}</s
+          >
+        {%- endif -%}
+      </div>
+      <h3 class="gf-offer-card__title">{{ offer_title }}</h3>
+      {%- if offer_badge != blank -%}
+        <div><span class="gf-badge {{ badge_class }}">{{ offer_badge }}</span></div>
+      {%- endif -%}
+      {%- if offer_desc != blank -%}
+        <p class="gf-offer-card__desc">{{ offer_desc }}</p>
+      {%- endif -%}
+      <span class="gf-offer-card__per">{{ per_serving | money }} / serving</span>
+      {%- capture form_id -%}GFQuickAdd-{{ section_id }}-{{ offer_key }}{%- endcapture -%}
+      {%- render 'gf-add-form',
+        product: product,
+        variant: offer_variant,
+        selling_plan: offer_plan,
+        form_id: form_id,
+        label: 'Add to Cart'
+      -%}
+    </article>
+  {%- else -%}
+    {%- liquid
+      assign is_checked = false
+      if offer_key == default_key
+        assign is_checked = true
+      endif
+    -%}
+    <label class="gf-option">
+      <input
+        type="radio"
+        name="gf-offer-{{ section_id }}"
+        value="{{ offer_key }}"
+        data-gf-offer
+        data-variant-id="{{ offer_variant.id }}"
+        data-selling-plan="{{ offer_plan }}"
+        data-plan-name="{{ offer_plan_name | escape }}"
+        data-title="{{ offer_title | escape }}"
+        data-price-cents="{{ offer_price }}"
+        data-compare-cents="{{ offer_compare }}"
+        data-available="{{ offer_variant.available }}"
+        {% if is_checked %}
+          checked
+        {% endif %}
+        {% unless offer_variant.available %}
+          disabled
+        {% endunless %}
+      >
+      <span class="gf-option__radio" aria-hidden="true"></span>
+      <span>
+        <span class="gf-option__title">
+          {{- offer_title -}}
+          {%- if offer_badge != blank %} <span class="gf-badge {{ badge_class }}">{{ offer_badge }}</span>{% endif -%}
+          {%- unless offer_variant.available %} <span class="gf-badge gf-badge--blue">{{ 'products.product.sold_out' | t }}</span>{% endunless -%}
+        </span>
+        {%- if offer_desc != blank -%}
+          <span class="gf-option__desc">{{ offer_desc }}</span>
+        {%- endif -%}
+      </span>
+      <span class="gf-option__price">
+        <strong>{{ offer_price | money }}</strong>
+        {%- if offer_compare > offer_price -%}
+          <s>{{ offer_compare | money }}</s>
+        {%- endif -%}
+      </span>
+    </label>
+  {%- endif -%}
+{%- endfor -%}

@@ -1,0 +1,83 @@
+<section class="gf-section" id="{{ section.settings.anchor | default: 'vs-whey' | handleize }}">
+  <div class="gf-container">
+    <div class="gf-section-head">
+      {%- if section.settings.eyebrow != blank -%}
+        <span class="gf-eyebrow">{{ section.settings.eyebrow | escape }}</span>
+      {%- endif -%}
+      <h2 class="gf-h2">{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.text != blank -%}
+        <div class="gf-lede">{{ section.settings.text }}</div>
+      {%- endif -%}
+    </div>
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="gf-compare">
+        <table>
+          <caption class="gf-visually-hidden">
+            {{ section.settings.them_label | escape }} vs {{ section.settings.us_label | escape }}
+          </caption>
+          <colgroup><col><col><col></colgroup>
+          <thead>
+            <tr>
+              <th scope="col">{{ section.settings.compare_label | escape }}</th>
+              <th scope="col">{{ section.settings.them_label | escape }}</th>
+              <th scope="col" class="gf-compare__us">{{ section.settings.us_label | escape }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {%- for block in section.blocks -%}
+              <tr {{ block.shopify_attributes }}>
+                <th scope="row">{{ block.settings.label | escape }}</th>
+                <td class="gf-compare__them">{{ block.settings.them | escape }}</td>
+                <td class="gf-compare__us">{{ block.settings.us | escape }}</td>
+              </tr>
+            {%- endfor -%}
+          </tbody>
+        </table>
+      </div>
+    {%- endif -%}
+
+    {%- if section.settings.button_label != blank -%}
+      <div class="gf-compare__cta">
+        <a class="gf-btn gf-btn--lg" href="{{ section.settings.button_link | default: '#buy' }}">
+          <span>{{ section.settings.button_label | escape }}</span>
+          {%- render 'gf-icon', name: 'arrow' -%}
+        </a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "GF Comparison",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Anchor ID", "default": "vs-whey" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "vs. Whey" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Big Protein has been selling you breakouts in a tub." },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>For decades, the supplement industry built its entire model around dairy waste. We're done. GlowForm is for the people who train hard <em>and</em> want their skin to show up for them.</p>"
+    },
+    { "type": "text", "id": "compare_label", "label": "First column label", "default": "Compare" },
+    { "type": "text", "id": "them_label", "label": "Competitor column label", "default": "Big Whey" },
+    { "type": "text", "id": "us_label", "label": "GlowForm column label", "default": "GlowForm" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Make the switch" },
+    { "type": "text", "id": "button_link", "label": "Button link", "default": "#buy" }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Row",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Protein source" },
+        { "type": "text", "id": "them", "label": "Big Whey", "default": "Dairy byproduct (whey)" },
+        { "type": "text", "id": "us", "label": "GlowForm", "default": "Fava bean + fermented yeast" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "GF Comparison" }]
+}
+{% endschema %}

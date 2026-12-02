@@ -1,0 +1,51 @@
+{%- if section.blocks.size > 0 -%}
+  <section class="gf-strip" aria-label="{{ section.settings.label | escape }}">
+    <div class="gf-container">
+      <ul class="gf-strip__list">
+        {%- for block in section.blocks -%}
+          <li class="gf-strip__item" {{ block.shopify_attributes }}>
+            <span class="gf-strip__icon">{%- render 'gf-icon', name: block.settings.icon -%}</span>
+            {{ block.settings.text | escape }}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "GF Icon strip",
+  "settings": [{ "type": "text", "id": "label", "label": "Accessible label", "default": "Product highlights" }],
+  "max_blocks": 6,
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "no-whey", "label": "No whey" },
+            { "value": "no-dairy", "label": "Dairy free" },
+            { "value": "leaf", "label": "Plant / leaf" },
+            { "value": "drop", "label": "Drop" },
+            { "value": "shield", "label": "Shield check" },
+            { "value": "flask", "label": "Lab flask" },
+            { "value": "sparkle", "label": "Sparkle" },
+            { "value": "gut", "label": "Gut" },
+            { "value": "bolt", "label": "Energy" },
+            { "value": "heart", "label": "Heart" },
+            { "value": "truck", "label": "Shipping" }
+          ],
+          "default": "leaf"
+        },
+        { "type": "text", "id": "text", "label": "Text", "default": "Plant based" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "GF Icon strip" }]
+}
+{% endschema %}

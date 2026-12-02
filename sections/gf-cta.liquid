@@ -1,0 +1,39 @@
+<section class="gf-section">
+  <div class="gf-container">
+    <div class="gf-cta">
+      <img class="gf-cta__icon" src="{{ 'gf-icon.svg' | asset_url }}" width="90" height="90" alt="" loading="lazy">
+      <h2 class="gf-h2">{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.text != blank -%}
+        <div class="gf-lede">{{ section.settings.text }}</div>
+      {%- endif -%}
+      <div class="gf-cta__actions">
+        <a class="gf-btn gf-btn--lg" href="{{ section.settings.button_link | default: '#buy' }}">
+          <span>{{ section.settings.button_label | escape }}</span>
+          {%- render 'gf-icon', name: 'arrow' -%}
+        </a>
+      </div>
+      {%- if section.settings.note != blank -%}
+        <p class="gf-cta__note">{{ section.settings.note | escape }}</p>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "GF Call to action",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Your skin will thank you. Your shaker, too." },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Try GlowForm for 60 days. If you don't love it, we'll refund every penny.</p>"
+    },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Get GlowForm" },
+    { "type": "text", "id": "button_link", "label": "Button link", "default": "#buy" },
+    { "type": "text", "id": "note", "label": "Small print", "default": "Free US shipping over $100 · Skip or cancel subscriptions anytime" }
+  ],
+  "presets": [{ "name": "GF Call to action" }]
+}
+{% endschema %}

@@ -1,0 +1,44 @@
+{% doc %}
+  One-click add-to-cart form. Wraps Dawn's <product-form> so the cart drawer, cart bubble
+  and analytics events all work exactly like the stock product page.
+
+  @param {product} product - Product to add.
+  @param {variant} variant - Variant to add.
+  @param {string} [selling_plan] - Selling plan ID (subscription). Blank = one-time.
+  @param {string} form_id - Unique form ID.
+  @param {string} label - Button label (HTML allowed).
+  @param {string} [button_class] - Extra classes for the button.
+  @param {boolean} [arrow] - Show arrow icon.
+{% enddoc %}
+<product-form class="gf-add-form" data-hide-errors="false">
+  {%- form 'product', product, id: form_id, novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+    <input type="hidden" name="id" value="{{ variant.id }}">
+    {%- if selling_plan != blank -%}
+      <input type="hidden" name="selling_plan" value="{{ selling_plan }}">
+    {%- endif -%}
+    <input type="hidden" name="quantity" value="1">
+    <button
+      type="submit"
+      name="add"
+      class="gf-btn product-form__submit {{ button_class }}"
+      {% unless variant.available %}
+        disabled
+      {% endunless %}
+    >
+      <span>
+        {%- if variant.available -%}
+          {{- label -}}
+        {%- else -%}
+          {{- 'products.product.sold_out' | t -}}
+        {%- endif -%}
+      </span>
+      {%- if arrow and variant.available -%}
+        {%- render 'gf-icon', name: 'arrow' -%}
+      {%- endif -%}
+      {%- render 'loading-spinner' -%}
+    </button>
+    <div class="product-form__error-message-wrapper gf-form-error" role="alert" hidden>
+      <span class="product-form__error-message"></span>
+    </div>
+  {%- endform -%}
+</product-form>

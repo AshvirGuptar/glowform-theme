@@ -1,103 +1,318 @@
 {
   "sections": {
     "main": {
-      "type": "main-product",
+      "type": "gf-buy-box",
       "blocks": {
-        "vendor": {
-          "type": "text",
+        "buy_1": {
+          "type": "tick",
           "settings": {
-            "text": "{{ product.vendor }}",
-            "text_style": "uppercase"
+            "text": "Free shipping with every subscription order"
           }
         },
-        "title": {
-          "type": "title"
-        },
-        "price": {
-          "type": "price"
-        },
-        "variant_picker": {
-          "type": "variant_picker",
+        "buy_2": {
+          "type": "tick",
           "settings": {
-            "picker_type": "button",
-            "swatch_shape": "circle"
+            "text": "60-day clear-skin guarantee or your money back"
           }
         },
-        "quantity_selector": {
-          "type": "quantity_selector"
-        },
-        "buy_buttons": {
-          "type": "buy_buttons",
+        "buy_3": {
+          "type": "tick",
           "settings": {
-            "show_dynamic_checkout": true,
-            "show_gift_card_recipient": true
+            "text": "Cancel subscription anytime in one click"
           }
         },
-        "description": {
-          "type": "description"
-        },
-        "share": {
-          "type": "share",
+        "buy_4": {
+          "type": "facts",
           "settings": {
-            "share_label": "Share"
+            "title": "Nutrition",
+            "serving_size": "2 scoops (34.7g)",
+            "servings": "24",
+            "calories": "110",
+            "protein": "21g",
+            "note": ""
+          }
+        },
+        "buy_5": {
+          "type": "accordion",
+          "settings": {
+            "title": "Ingredients",
+            "content": "<p>Fava Bean Protein Isolate, YESTEIN™ Fermented Nutritional Yeast Protein, Nidau Cocoa Powder, Natural Flavor, MCT Oil Powder, Nightfall Black Cocoa Powder, Apple Pectin Powder, Sea Salt, Sunflower Lecithin, Stevia Extract (leaf).</p><p>No dairy. No soy. No gluten. No artificial sweeteners.</p>"
+          }
+        },
+        "buy_6": {
+          "type": "accordion",
+          "settings": {
+            "title": "How to use",
+            "content": "<p>Mix 2 scoops (34.7g) with 10–12 oz of water, your favorite milk alternative, or blend into a smoothie. Enjoy once daily, post-workout or any time you need a protein boost.</p>"
+          }
+        },
+        "buy_7": {
+          "type": "accordion",
+          "settings": {
+            "title": "Shipping & guarantee",
+            "content": "<p>Free US shipping on orders over $100 and on every subscription order. Subscriptions ship every 30 days; skip or cancel anytime from your account.</p><p>Not feeling it? Our 60-day skin-safe guarantee means we'll refund every penny.</p>"
           }
         }
       },
       "block_order": [
-        "vendor",
-        "title",
-        "price",
-        "variant_picker",
-        "quantity_selector",
-        "buy_buttons",
-        "description",
-        "share"
+        "buy_1",
+        "buy_2",
+        "buy_3",
+        "buy_4",
+        "buy_5",
+        "buy_6",
+        "buy_7"
       ],
       "settings": {
-        "enable_sticky_info": true,
-        "color_scheme": "scheme-1",
-        "media_position": "left",
-        "gallery_layout": "stacked",
-        "media_size": "large",
-        "constrain_to_viewport": true,
-        "media_fit": "contain",
-        "image_zoom": "lightbox",
-        "mobile_thumbnails": "hide",
-        "hide_variants": true,
-        "enable_video_looping": false,
-        "padding_top": 36,
-        "padding_bottom": 12
+        "anchor": "buy",
+        "eyebrow": "",
+        "subtitle": "Chocolate · 21g plant protein · 29.4oz (833g)",
+        "description": "<p>Finally, a protein you can take every day without your skin paying the price. Plant-based, dairy-free, sweetened only with stevia.</p>",
+        "options_label": "Choose your plan",
+        "button_label": "Add to Cart",
+        "guarantee_title": "60 Day Skin-Safe Guarantee",
+        "guarantee_text": "If you don't love it, we'll refund every penny.",
+        "show_sticky": true,
+        "sticky_label": "Add to Cart"
       }
     },
-    "disclosures": {
-      "type": "disclosures",
+    "badges": {
+      "type": "gf-badges",
+      "blocks": {
+        "item_1": {
+          "type": "item",
+          "settings": {
+            "icon": "no-whey",
+            "text": "No Whey"
+          }
+        },
+        "item_2": {
+          "type": "item",
+          "settings": {
+            "icon": "no-dairy",
+            "text": "Dairy Free"
+          }
+        },
+        "item_3": {
+          "type": "item",
+          "settings": {
+            "icon": "drop",
+            "text": "No Artificial Sweeteners"
+          }
+        },
+        "item_4": {
+          "type": "item",
+          "settings": {
+            "icon": "leaf",
+            "text": "Plant Based"
+          }
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2",
+        "item_3",
+        "item_4"
+      ],
       "settings": {
-        "padding_top": 36,
-        "padding_bottom": 0
+        "label": "Product highlights"
       }
     },
-    "related-products": {
-      "type": "related-products",
+    "science": {
+      "type": "gf-science",
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "text": "21g complete plant protein per serving"
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "text": "Fava Bean Isolate + YESTEIN™ fermented yeast"
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "text": "Apple pectin prebiotic for the gut-skin axis"
+          }
+        },
+        "point_4": {
+          "type": "point",
+          "settings": {
+            "text": "MCT oil for clean, fast energy"
+          }
+        },
+        "point_5": {
+          "type": "point",
+          "settings": {
+            "text": "Nidau + Nightfall cocoa, rich, real chocolate"
+          }
+        },
+        "point_6": {
+          "type": "point",
+          "settings": {
+            "text": "No dairy. No soy. No gluten. No drama."
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3",
+        "point_4",
+        "point_5",
+        "point_6"
+      ],
       "settings": {
-        "heading": "You may also like",
-        "heading_size": "h2",
-        "products_to_show": 4,
-        "columns_desktop": 4,
-        "color_scheme": "scheme-1",
-        "image_ratio": "square",
-        "image_shape": "default",
-        "show_secondary_image": true,
-        "show_vendor": false,
-        "show_rating": false,
-        "columns_mobile": "2",
-        "padding_top": 36,
-        "padding_bottom": 28
+        "anchor": "science",
+        "tint": true,
+        "image_right": false,
+        "eyebrow": "The Science",
+        "heading": "The protein powder your skin actually wants.",
+        "text": "<p>Most protein is formulated for the gym. GlowForm is formulated for the full picture, your muscles, your gut, and your skin.</p>",
+        "button_label": "Shop GlowForm",
+        "button_link": "#buy"
+      }
+    },
+    "compare": {
+      "type": "gf-compare",
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "label": "Protein source",
+            "them": "Dairy byproduct (whey)",
+            "us": "Fava bean + fermented yeast"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "label": "Skin impact",
+            "them": "Linked to hormonal acne",
+            "us": "Built for clearer skin"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "label": "Gut support",
+            "them": "None",
+            "us": "Apple pectin prebiotic"
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "label": "Sweeteners",
+            "them": "Sucralose / acesulfame K",
+            "us": "Stevia only"
+          }
+        },
+        "row_5": {
+          "type": "row",
+          "settings": {
+            "label": "Complete amino profile",
+            "them": "No",
+            "us": "Yes, all 9 essentials"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4",
+        "row_5"
+      ],
+      "settings": {
+        "anchor": "vs-whey",
+        "eyebrow": "vs. Whey",
+        "heading": "Big Protein has been selling you breakouts in a tub.",
+        "text": "<p>For decades, the supplement industry built its entire model around dairy waste. We're done. GlowForm is for the people who train hard <em>and</em> want their skin to show up for them.</p>",
+        "compare_label": "Compare",
+        "them_label": "Big Whey",
+        "us_label": "GlowForm",
+        "button_label": "Make the switch",
+        "button_link": "#buy"
+      }
+    },
+    "faq": {
+      "type": "gf-faq",
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "Why plant protein instead of whey?",
+            "answer": "<p>Dairy proteins (whey and casein) are among the most commonly cited dietary triggers for hormonal acne. GlowForm is built on fava bean isolate + fermented nutritional yeast, 21g of complete protein without the dairy spike.</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "Will it actually mix smooth?",
+            "answer": "<p>Yes. Sunflower lecithin keeps every shake silky, no clumps, no chalky grit. Water, milk alternative, or smoothie, it blends in seconds.</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "What does it taste like?",
+            "answer": "<p>Chocolate from a blend of Nidau Cocoa and Nightfall Black Cocoa. Rich, deep, not too sweet. Naturally sweetened with stevia, zero artificial sweeteners.</p>"
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "Is it really complete protein?",
+            "answer": "<p>Yes. Fava bean + YESTEIN™ fermented yeast delivers all 9 essential amino acids your muscles need to recover and grow.</p>"
+          }
+        },
+        "question_5": {
+          "type": "question",
+          "settings": {
+            "question": "When will I see results in my skin?",
+            "answer": "<p>Most customers report calmer skin within 3–6 weeks of swapping out whey. The gut-skin axis takes time, consistency wins.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4",
+        "question_5"
+      ],
+      "settings": {
+        "anchor": "faq",
+        "tint": false,
+        "eyebrow": "FAQ",
+        "heading": "Questions, answered.",
+        "text": "<p>Everything you want to know before your first scoop.</p>",
+        "email": "info@glowform.store",
+        "open_first": true
+      }
+    },
+    "cta": {
+      "type": "gf-cta",
+      "settings": {
+        "heading": "Your skin will thank you. Your shaker, too.",
+        "text": "<p>Try GlowForm for 60 days. If you don't love it, we'll refund every penny.</p>",
+        "button_label": "Get GlowForm",
+        "button_link": "#buy",
+        "note": "Free US shipping over $100 · Skip or cancel subscriptions anytime"
       }
     }
   },
   "order": [
     "main",
-    "disclosures",
-    "related-products"
+    "badges",
+    "science",
+    "compare",
+    "faq",
+    "cta"
   ]
 }

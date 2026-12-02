@@ -2,6 +2,11 @@ name: Theme Check
 on:
   push:
   pull_request:
+# New repositories give GITHUB_TOKEN read-only access by default; the action
+# needs to create a check run to report its results.
+permissions:
+  contents: read
+  checks: write
 jobs:
   theme-check:
     name: Theme Check

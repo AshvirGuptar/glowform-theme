@@ -19,7 +19,7 @@ section is designed to get a shopper to **Add to Cart** in as few clicks as poss
 
 - **One buy box, everywhere.** The homepage and the product page share the same buy box, and every
   price, compare-at price and subscription comes live from the Shopify product.
-- **Five ways to add to cart:** hero Quick Add, quick-shop cards, the buy box, a sticky bottom bar,
+- **Five ways to add to cart:** the buy box (the homepage hero), Instant Add cards, a sticky bottom bar,
   and a header button that turns into **Add · $price** once you scroll.
 - **Subscribe & Save** via Shopify Subscriptions (selling plans), plus 2- and 3-tub bundles.
 - **Built for every screen.** Tested from 320px phones through tablets to 1920px desktops.
@@ -33,9 +33,9 @@ section is designed to get a shopper to **Add to Cart** in as few clicks as poss
 | --- | --- | --- |
 | Scrolling announcement banner | `sections/gf-marquee.liquid` | |
 | Header (anchor nav, CTA, cart drawer) | `sections/gf-header.liquid` | |
-| Hero + Quick Add | `sections/gf-hero.liquid` | |
+| Hero (optional; homepage uses the buy box as its hero) | `sections/gf-hero.liquid` | |
 | Icon strip | `sections/gf-badges.liquid` | |
-| Quick shop cards | `sections/gf-quick-shop.liquid` | `#shop` |
+| Instant Add cards | `sections/gf-quick-shop.liquid` | `#shop` |
 | The Science | `sections/gf-science.liquid` | `#science` |
 | vs. Whey comparison | `sections/gf-compare.liquid` | `#vs-whey` |
 | Buy box + sticky add-to-cart bar | `sections/gf-buy-box.liquid` | `#buy` |

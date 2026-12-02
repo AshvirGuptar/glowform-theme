@@ -45,15 +45,24 @@
     assign heading_tag = 'h1'
   endif
 
+  # Hero mode: the buy box opens the homepage, with the brand headline as the page H1.
+  assign hero = false
+  if section.settings.hero_mode and request.page_type != 'product' and section.settings.headline != blank
+    assign hero = true
+  endif
+
   assign rating = gf_product.metafields.reviews.rating.value
   assign rating_count = gf_product.metafields.reviews.rating_count.value
   assign form_id = 'GFBuyForm-' | append: section.id
 -%}
 
 <gf-buy-box
-  class="gf-buy"
+  class="gf-buy{% if hero %} gf-buy--hero{% endif %}"
   id="{{ section.settings.anchor | default: 'buy' | handleize }}"
   data-gf-buybox
+  {% if hero %}
+    data-gf-hero
+  {% endif %}
   data-money-format="{{ shop.money_format | escape }}"
 >
   {%- if gf_product == blank -%}
@@ -62,6 +71,19 @@
     </div>
   {%- else -%}
     <div class="gf-container gf-buy__grid">
+      {%- if hero -%}
+        <div class="gf-buy__hero">
+          {%- if section.settings.pill != blank -%}
+            <span class="gf-pill"><span class="gf-pill__dot" aria-hidden="true"></span>{{ section.settings.pill | escape }}</span>
+          {%- endif -%}
+          <h1 class="gf-buy__headline">
+            {{- section.settings.headline | escape -}}
+            {%- if section.settings.headline_accent != blank %}
+              <span class="gf-accent gf-accent--squiggle">{{ section.settings.headline_accent | escape }}</span>
+            {%- endif -%}
+          </h1>
+        </div>
+      {%- endif -%}
       {%- comment -%} Gallery {%- endcomment -%}
       <div class="gf-gallery">
         <div class="gf-gallery__track" data-gf-track tabindex="0" aria-label="{{ gf_product.title | escape }} images">
@@ -72,8 +94,10 @@
               <figure class="gf-gallery__slide">
                 {%- liquid
                   assign loading = 'lazy'
-                  if forloop.first and request.page_type == 'product'
-                    assign loading = 'eager'
+                  if forloop.first
+                    if request.page_type == 'product' or hero
+                      assign loading = 'eager'
+                    endif
                   endif
                 -%}
                 {{
@@ -98,7 +122,7 @@
                   height="1400"
                   style="object-fit:cover"
                   loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
-                  alt="GlowForm Skin-Safe Protein, chocolate"
+                  alt="GlowForm Skin-Safe Protein, Cocoa Bean flavour"
                 >
               </figure>
             {%- endfor -%}
@@ -151,7 +175,11 @@
         {%- if section.settings.eyebrow != blank -%}
           <span class="gf-eyebrow">{{ section.settings.eyebrow | escape }}</span>
         {%- endif -%}
-        <{{ heading_tag }} class="gf-buy__title">{{ gf_product.title | escape }}</{{ heading_tag }}>
+        {%- if hero -%}
+          <h2 class="gf-buy__name">{{ gf_product.title | escape }}</h2>
+        {%- else -%}
+          <{{ heading_tag }} class="gf-buy__title">{{ gf_product.title | escape }}</{{ heading_tag }}>
+        {%- endif -%}
         {%- if section.settings.subtitle != blank -%}
           <p class="gf-buy__sub">{{ section.settings.subtitle | escape }}</p>
         {%- endif -%}
@@ -179,11 +207,14 @@
           </span>
         </div>
 
-        {%- if section.settings.description != blank -%}
-          <div class="gf-buy__desc">{{ section.settings.description }}</div>
-        {%- elsif gf_product.description != blank -%}
-          <div class="gf-buy__desc"><p>{{ gf_product.description | strip_html | truncatewords: 40 }}</p></div>
-        {%- endif -%}
+        {%- capture buy_desc -%}
+          {%- if section.settings.description != blank -%}
+            <div class="gf-buy__desc">{{ section.settings.description }}</div>
+          {%- elsif gf_product.description != blank -%}
+            <div class="gf-buy__desc"><p>{{ gf_product.description | strip_html | truncatewords: 40 }}</p></div>
+          {%- endif -%}
+        {%- endcapture -%}
+        {%- unless hero -%}{{ buy_desc }}{%- endunless -%}
 
         <fieldset class="gf-options" data-gf-hide-sticky>
           <legend>{{ section.settings.options_label | escape }}</legend>
@@ -285,6 +316,8 @@
             {%- endif -%}
           </p>
         {%- endif -%}
+
+        {%- if hero -%}{{ buy_desc }}{%- endif -%}
 
         {%- if section.settings.guarantee_title != blank -%}
           <div class="gf-guarantee">
@@ -459,6 +492,35 @@
       "default": "buy"
     },
     {
+      "type": "header",
+      "content": "Homepage hero"
+    },
+    {
+      "type": "checkbox",
+      "id": "hero_mode",
+      "label": "Use as the homepage hero",
+      "info": "Shows the headline above the product so shoppers see the product, price and Add to Cart on page load. Ignored on the product page.",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "pill",
+      "label": "Status pill",
+      "default": "Restocked · Ships today"
+    },
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Headline",
+      "default": "Finally. A Protein That Works With Your"
+    },
+    {
+      "type": "text",
+      "id": "headline_accent",
+      "label": "Headline accent word",
+      "default": "Skin."
+    },
+    {
       "type": "text",
       "id": "eyebrow",
       "label": "Eyebrow"
@@ -467,7 +529,7 @@
       "type": "text",
       "id": "subtitle",
       "label": "Subtitle",
-      "default": "Chocolate · 21g plant protein · 29.4oz (833g)"
+      "default": "Cocoa Bean · 21g plant protein · 29.4oz (833g)"
     },
     {
       "type": "richtext",

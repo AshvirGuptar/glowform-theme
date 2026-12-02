@@ -3,10 +3,16 @@
   'use strict';
 
   /* ---------- Money ---------- */
+  // Formats cents with the shop's money format. Whole amounts drop ".00" (like money_without_trailing_zeros).
   function formatMoney(cents, format) {
     if (typeof cents === 'string') cents = cents.replace('.', '');
     cents = parseInt(cents, 10) || 0;
     format = format || '${{amount}}';
+    if (cents % 100 === 0) {
+      format = format
+        .replace(/\{\{\s*amount_with_comma_separator\s*\}\}/, '{{amount_no_decimals_with_comma_separator}}')
+        .replace(/\{\{\s*amount\s*\}\}/, '{{amount_no_decimals}}');
+    }
     const withDelimiters = (number, precision, thousands, decimal) => {
       thousands = thousands == null ? ',' : thousands;
       decimal = decimal == null ? '.' : decimal;
@@ -35,7 +41,16 @@
     });
   }
 
-  /* ---------- Scroll state (drives header CTA swap) ---------- */
+  // Display price markup: small raised currency symbol, full price kept for screen readers.
+  function moneyHTML(text) {
+    const esc = (v) => v.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+    const m = text.match(/^(\D*?)([\d.,'\s]*\d)(\D*)$/);
+    if (!m) return esc(text);
+    const sym = (s) => (s.trim() ? `<span class="gf-cur">${esc(s)}</span>` : esc(s));
+    return `<span class="gf-visually-hidden">${esc(text)}</span><span aria-hidden="true">${sym(m[1])}${esc(m[2])}${sym(m[3])}</span>`;
+  }
+
+  /* ---------- Scroll state ---------- */
   function initScrollState() {
     const hero = document.querySelector('[data-gf-hero]');
     let ticking = false;
@@ -129,7 +144,10 @@
         this.planInput.disabled = !data.sellingPlan;
       }
 
-      this.setText('[data-gf-price]', fmt(price));
+      this.querySelectorAll('[data-gf-price]').forEach((el) => {
+        if (el.hasAttribute('data-gf-money-html')) el.innerHTML = moneyHTML(fmt(price));
+        else el.textContent = fmt(price);
+      });
       this.setText('[data-gf-compare]', compare > price ? fmt(compare) : '');
       this.toggle('[data-gf-compare]', compare > price);
       this.setText('[data-gf-save]', compare > price ? `Save ${fmt(compare - price)}` : '');
@@ -182,6 +200,14 @@
       const anchor = this.querySelector('[data-gf-actions]');
       if (!this.sticky || !anchor || !('IntersectionObserver' in window)) return;
       document.body.classList.add('gf-has-sticky');
+      // Reserve the bar's own height (+ its bottom offset) so it never covers page content.
+      const reserve = () => {
+        const bottom = parseFloat(getComputedStyle(this.sticky).bottom) || 0;
+        document.documentElement.style.setProperty('--gf-sticky-h', `${this.sticky.offsetHeight + bottom}px`);
+      };
+      reserve();
+      if ('ResizeObserver' in window) new ResizeObserver(reserve).observe(this.sticky);
+      window.addEventListener('resize', reserve, { passive: true });
       let actionsVisible = true;
       const footer = document.querySelector('.footer, .shopify-section-group-footer-group');
       let footerVisible = false;
@@ -221,10 +247,10 @@
 
   if (!customElements.get('gf-buy-box')) customElements.define('gf-buy-box', GfBuyBox);
 
-  /* ---------- Header CTA: "Shop" → "Add · $49.99" after scrolling ---------- */
+  /* ---------- Header CTA: "Shop" everywhere; "Add · $price" (one-click add) on the product page ---------- */
   function initHeaderCta() {
     const cta = document.querySelector('[data-gf-header-cta]');
-    if (!cta) return;
+    if (!cta || cta.dataset.gfProductPage !== 'true') return;
     const buyBox = document.querySelector('gf-buy-box');
     if (!buyBox) return;
     cta.setAttribute('data-can-add', '');
@@ -235,7 +261,6 @@
     });
     if (buyBox.offer) buyBox.update();
     cta.addEventListener('click', (event) => {
-      if (!document.body.classList.contains('gf-scrolled')) return;
       event.preventDefault();
       buyBox.addToCart();
     });

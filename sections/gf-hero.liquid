@@ -43,7 +43,7 @@
           {%- render 'gf-icon', name: 'arrow' -%}
         </a>
         {%- if section.settings.show_quick_add and gf_product != blank -%}
-          {%- capture quick_label -%}{{ section.settings.quick_add_label | escape }} · {{ default_price | money }}{%- endcapture -%}
+          {%- capture quick_label -%}{{ section.settings.quick_add_label | escape }} · {{ default_price | money_without_trailing_zeros }}{%- endcapture -%}
           {%- capture form_id -%}GFHeroAdd-{{ section.id }}{%- endcapture -%}
           {%- render 'gf-add-form',
             product: gf_product,

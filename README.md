@@ -49,6 +49,39 @@ Shared pieces: `snippets/gf-offers.liquid` (purchase options), `snippets/gf-add-
 header CTA, gallery). All GlowForm files start with `gf-`, so Dawn's own files stay close to
 upstream.
 
+## Design tokens
+
+All styling lives in `assets/gf-base.css`. Every color is a token in its `:root` block; nothing
+else in the theme hard-codes a hex value.
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `--gf-background` | `#FFFFFF` | Page background |
+| `--gf-foreground` | `#0D1B2D` | Main text (deep navy ink) |
+| `--gf-primary` | `#6B9FD4` | Brand blue: buttons, links, badges, nav CTA |
+| `--gf-primary-foreground` | `#FFFFFF` | Text on blue |
+| `--gf-primary-deep` | `#1A588F` | Button hover, small blue text |
+| `--gf-secondary` | `#EFF6FD` | Pale blue panels, image frames |
+| `--gf-muted` / `--gf-muted-foreground` | `#F1F6FA` / `#5C646F` | Soft fills / secondary copy |
+| `--gf-accent` | `#DFF1FF` | Highlight fills |
+| `--gf-gold` | `#F0C040` | Subscribe & Save badge, selected plan, guarantee, stars |
+| `--gf-border` / `--gf-input` | `#DEE6EC` | Hairlines, steppers |
+| `--gf-ring` | `#6B9FD4` | Focus rings |
+| `--gf-destructive` | `#E62C2C` | Errors |
+
+**Type:** DM Serif Display (display, `ss01`) and Plus Jakarta Sans (body, 400–800), self-hosted.
+Hero H1 36 → 48 → 60 → 72px, leading 1.05 · H2 30 → 36px · body 16 → 18 → 20px · labels 10–11px
+uppercase, 0.15em tracking · buttons 12–16px semibold.
+**Shape:** radius 8 / 10 / 12 / 16 / 20 / 24 / 28px; buttons, badges and steppers are pills.
+**Layout:** containers 1152px (nav, hero, product, sticky bar) and 1024px (comparison); gutters
+16 → 24px; section padding 24 → 64 → 96px; breakpoints 640 / 768 / 1024.
+**Motion & layers:** marquee 60s; drawers and sticky bars 300ms; z-index header 40, sticky bar 50,
+cart backdrop 60, cart drawer 70. The sticky bar reserves its own height plus the safe-area inset.
+
+The only fixed colors outside the tokens are files that can't read CSS: the favicon and logo files
+(`gf-icon.svg`, `gf-logo.svg`), the browser `theme-color` meta tag, and Shopify's color-scheme
+settings (which the admin stores as hex and are set to the same values).
+
 ## Store setup
 
 1. **Product.** Create one product, *GlowForm Skin-Safe Protein*, with **three variants in this
@@ -56,19 +89,25 @@ upstream.
 
    | Variant | Shown as | Price | Compare-at |
    | --- | --- | --- | --- |
-   | 1 Tub | One-Time Purchase | $49.99 | $59.99 |
-   | 2 Tubs | Bundle Pack (2) | your price | $119.98 |
-   | 3 Tubs | Three-Pack | your price | $179.97 |
+   | 1 Tub | One-Time Purchase | $54 | $69 |
+   | 2 Tubs | Bundle Pack (2) | $99 | $138 |
+   | 3 Tubs | Three-Pack | $125 | $207 |
 
    Upload the product photos to the product. Until you do, the theme shows the bundled images.
-2. **Subscribe & Save.** Install **Shopify Subscriptions** (free) and add a plan to the *1 Tub*
-   variant. The Subscribe option stays hidden until a plan exists.
+2. **Subscribe & Save ($44, save $25, free US shipping).** Install **Shopify Subscriptions** and add
+   a monthly plan to the *1 Tub* variant with a **$10 fixed discount** ($54 → $44). The theme shows
+   it against the $69 compare-at price automatically, and hides the option until a plan exists.
+   For free shipping on subscriptions, add a free-shipping rate or automatic discount that applies
+   to subscription orders, plus free US shipping on orders over $100.
 3. **Theme settings → GlowForm.** Pick the product and edit offer titles, descriptions and badges.
 4. **Reviews (optional).** Any reviews app that writes Shopify's standard `reviews.rating`
    metafields turns on the star rating. Nothing is shown without real reviews.
-5. **SEO.** Set the homepage title and meta description in *Online Store → Preferences*, and write
+5. **Policies.** In *Settings → Policies*, add the refund policy (returns within **60 days** with an
+   **undamaged product seal**), the subscription policy (billing, shipping, skip/pause/cancel) and the
+   privacy policy. The buy box links to the subscription policy automatically.
+6. **SEO.** Set the homepage title and meta description in *Online Store → Preferences*, and write
    the full product description on the product.
-6. **Learn.** Create a blog and pick it in the Learn section. Its latest three posts replace the
+7. **Learn.** Create a blog and pick it in the Learn section. Its latest three posts replace the
    placeholder cards.
 
 ## Connecting to Shopify
@@ -79,6 +118,13 @@ are committed back.
 
 No paid plan is needed while building: a free
 [Shopify Partner](https://www.shopify.com/partners) development store works.
+
+## Copy rules
+
+- No em dashes in customer-facing copy; use commas, colons, periods or middle dots (·).
+- Formula facts, prices, shipping and guarantee wording follow the GlowForm handoff document; don't
+  change them without approval. The comparison table has no "Fillers" row.
+- Reviews are text-only (no avatar photos), and ratings only show from a real reviews app.
 
 ## Development
 

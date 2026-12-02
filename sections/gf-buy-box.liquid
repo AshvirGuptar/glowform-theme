@@ -1,5 +1,5 @@
 {%- comment -%}
-  GlowForm buy box — used on BOTH the homepage and the product template so they stay in sync.
+  GlowForm buy box: used on BOTH the homepage and the product template so they stay in sync.
   On the product template it uses the current product; elsewhere it uses the product picked
   in this section or in Theme settings → GlowForm.
 {%- endcomment -%}
@@ -168,13 +168,13 @@
         {%- endif -%}
 
         <div class="gf-price gf-price--xl gf-buy__price" aria-live="polite">
-          <span class="gf-price__now" data-gf-price>{{ start_price | money }}</span>
+          <span class="gf-price__now" data-gf-price data-gf-money-html>{% render 'gf-money', amount: start_price %}</span>
           <s class="gf-price__was" data-gf-compare {% unless start_compare > start_price %}hidden{% endunless %}>
-            {%- if start_compare > start_price %}{{ start_compare | money }}{% endif -%}
+            {%- if start_compare > start_price %}{{ start_compare | money_without_trailing_zeros }}{% endif -%}
           </s>
           <span class="gf-save" data-gf-save {% unless start_compare > start_price %}hidden{% endunless %}>
             {%- if start_compare > start_price -%}
-              Save {{ start_compare | minus: start_price | money }}
+              Save {{ start_compare | minus: start_price | money_without_trailing_zeros }}
             {%- endif -%}
           </span>
         </div>
@@ -185,7 +185,7 @@
           <div class="gf-buy__desc"><p>{{ gf_product.description | strip_html | truncatewords: 40 }}</p></div>
         {%- endif -%}
 
-        <fieldset class="gf-options">
+        <fieldset class="gf-options" data-gf-hide-sticky>
           <legend>{{ section.settings.options_label | escape }}</legend>
           {%- render 'gf-offers',
             product: gf_product,
@@ -243,7 +243,7 @@
               >
                 <span>
                   {%- if start_variant.available -%}
-                    {{ section.settings.button_label | escape }} · <span data-gf-total>{{ start_price | money }}</span>
+                    {{ section.settings.button_label | escape }} · <span data-gf-total>{{ start_price | money_without_trailing_zeros }}</span>
                   {%- else -%}
                     {{ 'products.product.sold_out' | t }}
                   {%- endif -%}
@@ -285,17 +285,29 @@
           </ul>
         {%- endif -%}
 
+        {%- assign icons = section.blocks | where: 'type', 'icon' -%}
+        {%- if icons.size > 0 -%}
+          <ul class="gf-buy__icons" aria-label="Formula highlights">
+            {%- for block in icons limit: 5 -%}
+              <li {{ block.shopify_attributes }}>
+                <span class="gf-strip__icon">{%- render 'gf-icon', name: block.settings.icon -%}</span>
+                <span>{{ block.settings.text | escape }}</span>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+
         <div class="gf-accordions">
           {%- for block in section.blocks -%}
             {%- case block.type -%}
               {%- when 'accordion' -%}
                 <details class="gf-accordion" {{ block.shopify_attributes }}>
-                  <summary>{{ block.settings.title | escape }}</summary>
+                  <summary><span>{{ block.settings.title | escape }}</span><span class="gf-accordion__icon" aria-hidden="true"></span></summary>
                   <div class="gf-accordion__body">{{ block.settings.content }}</div>
                 </details>
               {%- when 'facts' -%}
                 <details class="gf-accordion" {{ block.shopify_attributes }}>
-                  <summary>{{ block.settings.title | escape }}</summary>
+                  <summary><span>{{ block.settings.title | escape }}</span><span class="gf-accordion__icon" aria-hidden="true"></span></summary>
                   <div class="gf-accordion__body">
                     <table class="gf-facts">
                       <caption>Supplement Facts</caption>
@@ -354,9 +366,9 @@
         <div class="gf-sticky__text">
           <p class="gf-sticky__title">{{ gf_product.title | escape }}</p>
           <p class="gf-sticky__meta">
-            <strong data-gf-price>{{ start_price | money }}</strong>
+            <strong data-gf-price>{{ start_price | money_without_trailing_zeros }}</strong>
             <s data-gf-compare {% unless start_compare > start_price %}hidden{% endunless %}>
-              {%- if start_compare > start_price %}{{ start_compare | money }}{% endif -%}
+              {%- if start_compare > start_price %}{{ start_compare | money_without_trailing_zeros }}{% endif -%}
             </s>
             <span class="gf-sticky__detail">
               · <span data-gf-offer-title>{{ start_title }}</span>
@@ -492,6 +504,32 @@
           "label": "Text",
           "default": "Free shipping with every subscription order"
         }
+      ]
+    },
+    {
+      "type": "icon",
+      "name": "Highlight icon",
+      "limit": 5,
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "leaf", "label": "Plant / leaf" },
+            { "value": "no-dairy", "label": "Dairy free" },
+            { "value": "no-soy", "label": "Soy free" },
+            { "value": "no-gluten", "label": "Gluten free" },
+            { "value": "no-whey", "label": "No whey" },
+            { "value": "drop", "label": "Drop" },
+            { "value": "shield", "label": "Shield check" },
+            { "value": "flask", "label": "Lab flask" },
+            { "value": "gut", "label": "Gut" },
+            { "value": "bolt", "label": "Energy" }
+          ],
+          "default": "leaf"
+        },
+        { "type": "text", "id": "text", "label": "Text", "default": "Plant based" }
       ]
     },
     {

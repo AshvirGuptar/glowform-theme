@@ -17,7 +17,7 @@
     <div class="gf-accordions">
       {%- for block in section.blocks -%}
         <details class="gf-accordion" {{ block.shopify_attributes }} {% if forloop.first and section.settings.open_first %}open{% endif %}>
-          <summary>{{ block.settings.question | escape }}</summary>
+          <summary><span>{{ block.settings.question | escape }}</span><span class="gf-accordion__icon" aria-hidden="true"></span></summary>
           <div class="gf-accordion__body">{{ block.settings.answer }}</div>
         </details>
       {%- endfor -%}

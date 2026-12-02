@@ -239,7 +239,42 @@
           "type": "accordion",
           "settings": {
             "title": "Shipping & guarantee",
-            "content": "<p>Free US shipping on orders over $100 and on every subscription order. Subscriptions ship every 30 days; skip or cancel anytime from your account.</p><p>Not feeling it? Our 60-day skin-safe guarantee means we'll refund every penny.</p>"
+            "content": "<p>Free US shipping on orders over $100, and always free on Subscribe &amp; Save. Subscriptions ship every 30 days; skip, pause or cancel anytime from your account.</p><p><strong>60 Day Skin-Safe Guarantee:</strong> if you don't love it, we'll refund every penny. Returns are accepted within 60 days as long as the product seal is undamaged.</p>"
+          }
+        },
+        "icon_1": {
+          "type": "icon",
+          "settings": {
+            "icon": "leaf",
+            "text": "100% Plant-Based"
+          }
+        },
+        "icon_2": {
+          "type": "icon",
+          "settings": {
+            "icon": "no-dairy",
+            "text": "Dairy-Free"
+          }
+        },
+        "icon_3": {
+          "type": "icon",
+          "settings": {
+            "icon": "no-soy",
+            "text": "Soy-Free"
+          }
+        },
+        "icon_4": {
+          "type": "icon",
+          "settings": {
+            "icon": "no-gluten",
+            "text": "Gluten-Free"
+          }
+        },
+        "icon_5": {
+          "type": "icon",
+          "settings": {
+            "icon": "drop",
+            "text": "No Artificial Sweeteners"
           }
         }
       },
@@ -247,6 +282,11 @@
         "buy_1",
         "buy_2",
         "buy_3",
+        "icon_1",
+        "icon_2",
+        "icon_3",
+        "icon_4",
+        "icon_5",
         "buy_4",
         "buy_5",
         "buy_6",

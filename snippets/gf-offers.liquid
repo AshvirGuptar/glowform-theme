@@ -91,11 +91,11 @@
   {%- if style == 'cards' -%}
     <article class="gf-offer-card{% if offer_key == 'subscribe' %} gf-offer-card--featured{% endif %}">
       <div class="gf-price">
-        <span class="gf-price__now">{{ offer_price | money }}</span>
+        <span class="gf-price__now">{% render 'gf-money', amount: offer_price %}</span>
         {%- if offer_compare > offer_price -%}
           <s class="gf-price__was"
             ><span class="gf-visually-hidden">{{ 'products.product.price.regular_price' | t }}</span
-            >{{ offer_compare | money }}</s
+            >{{ offer_compare | money_without_trailing_zeros }}</s
           >
         {%- endif -%}
       </div>
@@ -155,9 +155,9 @@
         {%- endif -%}
       </span>
       <span class="gf-option__price">
-        <strong>{{ offer_price | money }}</strong>
+        <strong>{% render 'gf-money', amount: offer_price %}</strong>
         {%- if offer_compare > offer_price -%}
-          <s>{{ offer_compare | money }}</s>
+          <s>{{ offer_compare | money_without_trailing_zeros }}</s>
         {%- endif -%}
       </span>
     </label>

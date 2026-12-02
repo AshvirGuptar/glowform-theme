@@ -1,0 +1,16 @@
+{% doc %}
+  Display price: drops trailing ".00" and wraps the currency symbol so it renders small and raised
+  (e.g. ˢ44). Use for large display prices only; buttons and small text use money_without_trailing_zeros.
+
+  @param {number} amount - Price in cents.
+{% enddoc %}
+{%- liquid
+  assign gf_formatted = amount | money_without_trailing_zeros
+  assign gf_symbol = cart.currency.symbol
+-%}
+{%- if gf_symbol != blank and gf_formatted contains gf_symbol -%}
+  {%- capture gf_symbol_html -%}<span class="gf-cur" aria-hidden="true">{{ gf_symbol }}</span>{%- endcapture -%}
+  <span class="gf-visually-hidden">{{ gf_formatted }}</span><span aria-hidden="true">{{ gf_formatted | replace_first: gf_symbol, gf_symbol_html }}</span>
+{%- else -%}
+  {{- gf_formatted -}}
+{%- endif -%}

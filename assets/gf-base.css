@@ -115,6 +115,12 @@
   }
 }
 
+@media screen and (min-width: 768px) {
+  .gf-logo {
+    height: 5.6rem;
+  }
+}
+
 @media screen and (min-width: 1024px) {
   :root {
     --gf-section-y: 9.6rem;
@@ -529,12 +535,25 @@ body.gf-has-sticky {
   gap: 0.8rem;
 }
 
+/* Prices: Plus Jakarta Sans semibold (softer than the serif), small raised currency symbol */
 .gf-price__now {
-  font-family: var(--gf-font-display);
-  font-weight: 400;
+  font-family: var(--gf-font-body);
+  font-weight: 700;
   font-size: 3rem;
-  letter-spacing: -0.01em;
+  font-variant-numeric: lining-nums;
+  letter-spacing: -0.03em;
+  line-height: 1;
   color: var(--gf-foreground);
+}
+
+.gf-cur {
+  display: inline-block;
+  margin-right: 0.06em;
+  font-size: 0.5em;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 0;
+  vertical-align: 0.78em;
 }
 
 .gf-price__was {
@@ -544,7 +563,13 @@ body.gf-has-sticky {
 }
 
 .gf-price--xl .gf-price__now {
-  font-size: 4rem;
+  font-size: 3.6rem;
+}
+
+@media screen and (min-width: 768px) {
+  .gf-price--xl .gf-price__now {
+    font-size: 4.4rem;
+  }
 }
 
 .gf-price--xl .gf-price__was {
@@ -671,7 +696,7 @@ body.gf-has-sticky {
   display: block;
   width: auto;
   max-width: 100%;
-  height: 3.6rem;
+  height: 4rem; /* h-10 → sm:h-12 → md:h-14 */
 }
 
 .gf-logo__stars {
@@ -806,11 +831,11 @@ body.gf-has-sticky {
   display: none;
 }
 
-.gf-scrolled .gf-header__cta[data-can-add] [data-state='shop'] {
+.gf-header__cta[data-can-add] [data-state='shop'] {
   display: none;
 }
 
-.gf-scrolled .gf-header__cta[data-can-add] [data-state='add'] {
+.gf-header__cta[data-can-add] [data-state='add'] {
   display: inline;
 }
 
@@ -864,7 +889,7 @@ body.gf-has-sticky {
 
 @media screen and (min-width: 640px) {
   .gf-logo {
-    height: 4.4rem;
+    height: 4.8rem;
   }
   .gf-header__account {
     display: inline-flex;
@@ -891,9 +916,6 @@ body.gf-has-sticky {
   .gf-header__nav {
     display: block;
     justify-self: center;
-  }
-  .gf-logo {
-    height: 4.8rem;
   }
 }
 
@@ -1448,9 +1470,10 @@ gf-buy-box,
 .gf-option__price strong {
   display: block;
   color: var(--gf-foreground);
-  font-family: var(--gf-font-display);
+  font-family: var(--gf-font-body);
   font-size: 2.2rem;
-  font-weight: 400;
+  font-weight: 700;
+  letter-spacing: -0.03em;
 }
 
 .gf-option__price s {
@@ -2207,4 +2230,37 @@ cart-drawer.drawer {
 
 .cart-drawer__overlay {
   z-index: var(--gf-z-backdrop);
+}
+
+/* Buy box: 5 buyer-easing icons under the checkmarks */
+.gf-buy__icons {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.8rem;
+  margin: 2.4rem 0 0;
+  padding: 2rem 0 0;
+  border-top: 1px solid var(--gf-border);
+  list-style: none;
+}
+
+.gf-buy__icons li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  color: var(--gf-foreground);
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+}
+
+@media screen and (min-width: 640px) {
+  .gf-buy__icons li {
+    font-size: 1.2rem;
+  }
+}
+
+.gf-buy__icons + .gf-accordions {
+  margin-top: 2.4rem;
 }

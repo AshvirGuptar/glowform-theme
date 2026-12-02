@@ -29,7 +29,8 @@
             "serving_size": "2 scoops (34.7g)",
             "rows": "Calories | 110 |\n- Calories From Fat | 15 |\nTotal Fat | 1.5 g | 2%\n- Saturated Fat | 1 g | 4%\nTotal Carbohydrates | 4 g | 1%\n- Dietary Fiber | 1 g | 4%\n- Total Sugars | 1 g | ***\nProtein | 21 g | ***\nVitamin D | 2 mcg | 11%\nIron | 1 mg | 6%\nPhosphorus | 18 mg | 1%\nMagnesium | 13 mg | 3%\nSodium | 190 mg | 8%\nPotassium | 105 mg | 2%",
             "footnote": "<p>**The % Daily Value (DV) tells you how much a nutrient in a serving of food contributes to a diet. 2,000 calories a day are used for general nutrition advice.</p><p>***Daily Value (DV) not established.</p>",
-            "note": ""
+            "note": "",
+            "show_dv": false
           }
         },
         "buy_5": {

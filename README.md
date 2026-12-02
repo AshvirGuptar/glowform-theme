@@ -42,7 +42,8 @@ section is designed to get a shopper to **Add to Cart** in as few clicks as poss
 | Learn (latest blog posts) | `sections/gf-learn.liquid` | `#learn` |
 | FAQ | `sections/gf-faq.liquid` | `#faq` |
 | Guarantee call to action | `sections/gf-cta.liquid` | |
-| Company info (optional disclaimer line) | `sections/gf-disclaimer.liquid` | |
+| Footer (links + company line) | `sections/gf-footer.liquid` | |
+| Learn guide (long-form article page) | `sections/gf-article.liquid` + `templates/page.learn.json` | `/pages/learn` |
 
 Shared pieces: `snippets/gf-offers.liquid` (purchase options), `snippets/gf-add-form.liquid`
 (one-click add to cart), `assets/gf-base.css` (styles) and `assets/gf.js` (buy box, sticky bar,
@@ -107,7 +108,11 @@ settings (which the admin stores as hex and are set to the same values).
    privacy policy. The buy box links to the subscription policy automatically.
 6. **SEO.** Set the homepage title and meta description in *Online Store → Preferences*, and write
    the full product description on the product.
-7. **Learn.** Create a blog and pick it in the Learn section. Its latest three posts replace the
+7. **Learn guide.** In *Online Store → Pages*, add a page titled **Learn** (its URL becomes
+   `/pages/learn`) and choose the **learn** template. Leave the content empty: the article lives in
+   the template. Set its SEO title and description to the guide's headline and intro. Optional: in
+   *Online Store → Navigation → URL redirects*, redirect `/learn` to `/pages/learn`.
+8. **Learn section blog (optional).** Create a blog and pick it in the Learn section. Its latest three posts replace the
    placeholder cards.
 
 ## Connecting to Shopify

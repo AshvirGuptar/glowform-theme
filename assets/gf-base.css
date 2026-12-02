@@ -2197,30 +2197,321 @@ a.gf-card:hover {
   font-size: 1.3rem;
 }
 
-/* ---------- Disclaimer (footer add-on) ---------- */
-.gf-disclaimer {
-  padding: 3.2rem 0 4rem;
+/* ---------- Footer ---------- */
+.gf-footer {
+  padding: 4.8rem 0 3.2rem;
+  border-top: 1px solid var(--gf-border);
+  background: var(--gf-background);
+}
+
+.gf-footer__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2.4rem;
+}
+
+.gf-footer__logo {
+  display: inline-flex;
+}
+
+.gf-footer__logo .gf-logo {
+  height: 4.8rem;
+}
+
+.gf-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem 2.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gf-footer__links a {
+  color: var(--gf-foreground);
+  font-size: 1.5rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.gf-footer__links a:hover {
+  color: var(--gf-primary-deep);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.gf-footer__company {
+  margin: 3.2rem 0 0;
+  padding-top: 2.4rem;
   border-top: 1px solid var(--gf-border);
   color: var(--gf-muted-foreground);
   font-size: 1.3rem;
   line-height: 1.6;
 }
 
-.gf-disclaimer__box {
-  display: inline-block;
-  padding: 1.2rem 1.6rem;
-  border: 1.5px solid var(--gf-foreground);
-  background: var(--gf-background);
-  color: var(--gf-foreground);
-  font-weight: 700;
-}
-
-.gf-disclaimer__company {
-  margin-top: 1.6rem;
-}
-
-.gf-disclaimer__company a {
+.gf-footer__company a {
   color: inherit;
+}
+
+@media screen and (max-width: 767px) {
+  .gf-footer__top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .gf-footer__links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+  .gf-footer__links a {
+    display: block;
+    padding: 0.4rem 0;
+  }
+}
+
+/* ---------- Article (Learn guide) ---------- */
+.gf-article {
+  padding: 3.2rem 0 var(--gf-section-y);
+}
+
+@media screen and (min-width: 768px) {
+  .gf-article {
+    padding-top: 6.4rem;
+  }
+}
+
+.gf-article__head,
+.gf-prose {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+.gf-article__title {
+  margin: 0;
+  color: var(--gf-foreground);
+  font-family: var(--gf-font-display);
+  font-size: 3.4rem;
+  font-weight: 400;
+  font-feature-settings: 'ss01';
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+}
+
+@media screen and (min-width: 768px) {
+  .gf-article__title {
+    font-size: 4.8rem;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .gf-article__title {
+    font-size: 5.6rem;
+  }
+}
+
+.gf-article__meta {
+  margin: 1.6rem 0 0;
+  color: var(--gf-muted-foreground);
+  font-size: 1.3rem;
+}
+
+.gf-article__hero {
+  max-width: 84rem;
+  margin: 3.2rem auto 4rem;
+  overflow: hidden;
+  border-radius: var(--gf-radius-3xl);
+  background: var(--gf-secondary);
+  aspect-ratio: 4 / 3;
+}
+
+.gf-article__hero img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 60%;
+}
+
+.gf-prose {
+  color: var(--gf-foreground);
+  font-size: 1.7rem;
+  line-height: 1.75;
+}
+
+@media screen and (min-width: 768px) {
+  .gf-prose {
+    font-size: 1.8rem;
+  }
+}
+
+.gf-prose > h2,
+.gf-article__callout h2,
+.gf-article__cta h2 {
+  margin: 4.8rem 0 1.2rem;
+  color: var(--gf-foreground);
+  font-family: var(--gf-font-display);
+  font-size: 2.8rem;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+
+@media screen and (min-width: 768px) {
+  .gf-prose > h2 {
+    font-size: 3.2rem;
+  }
+}
+
+.gf-prose p {
+  margin: 0 0 1.6rem;
+}
+
+.gf-prose a:not(.gf-btn) {
+  color: var(--gf-primary-deep);
+}
+
+.gf-prose__list ul {
+  display: grid;
+  gap: 1.2rem;
+  margin: 0 0 1.6rem;
+  padding: 0;
+  list-style: none;
+}
+
+.gf-prose__list li {
+  position: relative;
+  padding-left: 3.6rem;
+}
+
+.gf-prose__list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.35em;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: var(--gf-primary);
+}
+
+.gf-prose__list li::after {
+  content: '';
+  position: absolute;
+  left: 0.5rem;
+  top: calc(0.35em + 0.5rem);
+  width: 1.2rem;
+  height: 1.2rem;
+  background-color: var(--gf-primary-foreground);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 10.5l4 4 8-9' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 10.5l4 4 8-9' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    no-repeat center / contain;
+}
+
+.gf-article__callout {
+  margin: 0 0 1.6rem;
+  padding: 2.4rem 2.8rem;
+  border-radius: var(--gf-radius-2xl);
+  background: var(--gf-secondary);
+}
+
+.gf-article__callout h2 {
+  margin-top: 0;
+  font-size: 2.4rem;
+}
+
+.gf-article__callout p:last-child {
+  margin-bottom: 0;
+}
+
+.gf-article__figure {
+  margin: 3.2rem 0;
+}
+
+.gf-article__figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center 62%;
+  border-radius: var(--gf-radius-2xl);
+  background: var(--gf-secondary);
+}
+
+.gf-article__figure figcaption {
+  margin-top: 1rem;
+  color: var(--gf-muted-foreground);
+  font-size: 1.4rem;
+  line-height: 1.5;
+}
+
+.gf-prose .gf-accordion:first-of-type {
+  border-top: 1px solid var(--gf-border);
+}
+
+.gf-prose .gf-accordion summary {
+  font-size: 1.7rem;
+}
+
+.gf-article__cta {
+  margin: 4.8rem 0 0;
+  padding: 4rem 2.4rem;
+  border-radius: var(--gf-radius-3xl);
+  background: linear-gradient(160deg, var(--gf-secondary) 0%, var(--gf-accent) 100%);
+  text-align: center;
+}
+
+.gf-article__cta h2 {
+  margin-top: 0;
+}
+
+.gf-article__cta p {
+  margin: 0 0 2.4rem;
+  color: var(--gf-muted-foreground);
+  font-size: 1.6rem;
+}
+
+/* ---------- Shopify policy pages (refund, subscription, privacy) ---------- */
+.shopify-policy__container {
+  max-width: 72rem !important;
+  margin: 0 auto;
+  padding: var(--gf-section-y) var(--gf-gutter) !important;
+}
+
+.shopify-policy__title h1 {
+  margin: 0 0 2.4rem;
+  color: var(--gf-foreground);
+  font-family: var(--gf-font-display);
+  font-size: 3.6rem;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+}
+
+@media screen and (min-width: 768px) {
+  .shopify-policy__title h1 {
+    font-size: 4.8rem;
+  }
+}
+
+.shopify-policy__body {
+  color: var(--gf-foreground);
+  font-size: 1.6rem;
+  line-height: 1.75;
+}
+
+.shopify-policy__body h2,
+.shopify-policy__body h3 {
+  margin: 3.2rem 0 1rem;
+  font-family: var(--gf-font-display);
+  font-weight: 400;
+}
+
+.shopify-policy__body a {
+  color: var(--gf-primary-deep);
 }
 
 /* ---------- Dawn components on brand tokens ---------- */

@@ -1,0 +1,92 @@
+{%- comment -%}
+  GlowForm footer: logo, one row of links, company line.
+  Link "type" resolves store URLs automatically (product, account, Shopify policies).
+{%- endcomment -%}
+{%- liquid
+  assign gf_product = settings.gf_product
+  if gf_product == blank
+    assign gf_product = collections.all.products.first
+  endif
+-%}
+<footer class="gf-footer">
+  <div class="gf-container">
+    <div class="gf-footer__top">
+      <a href="{{ routes.root_url }}" class="gf-footer__logo" aria-label="{{ shop.name | escape }} home">
+        {%- render 'gf-logo' -%}
+      </a>
+      {%- if section.blocks.size > 0 -%}
+        <nav aria-label="Footer">
+          <ul class="gf-footer__links">
+            {%- for block in section.blocks -%}
+              {%- liquid
+                assign href = block.settings.url
+                case block.settings.kind
+                  when 'home'
+                    assign href = routes.root_url
+                  when 'product'
+                    assign href = gf_product.url | default: routes.all_products_collection_url
+                  when 'account'
+                    assign href = routes.account_url
+                  when 'refund'
+                    assign href = shop.refund_policy.url | default: '/policies/refund-policy'
+                  when 'subscription'
+                    assign href = shop.subscription_policy.url | default: '/policies/subscription-policy'
+                  when 'privacy'
+                    assign href = shop.privacy_policy.url | default: '/policies/privacy-policy'
+                endcase
+              -%}
+              <li {{ block.shopify_attributes }}>
+                <a href="{{ href | default: '#' }}">{{ block.settings.label | escape }}</a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </nav>
+      {%- endif -%}
+    </div>
+    <p class="gf-footer__company">
+      &copy; {{ 'now' | date: '%Y' }} {{ section.settings.company | escape }}
+      {%- if section.settings.address != blank %} · {{ section.settings.address | escape }}{% endif -%}
+      {%- if section.settings.email != blank %} · <a href="mailto:{{ section.settings.email }}">{{ section.settings.email }}</a>{% endif -%}
+    </p>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "GF Footer",
+  "class": "gf-footer-section",
+  "enabled_on": { "groups": ["footer"] },
+  "max_blocks": 12,
+  "settings": [
+    { "type": "text", "id": "company", "label": "Company", "default": "GlowForm Inc" },
+    { "type": "text", "id": "address", "label": "Address", "default": "10900 NE 8th St, Bellevue, WA 98004" },
+    { "type": "text", "id": "email", "label": "Email", "default": "info@glowform.store" }
+  ],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Link",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Home" },
+        {
+          "type": "select",
+          "id": "kind",
+          "label": "Goes to",
+          "options": [
+            { "value": "home", "label": "Homepage" },
+            { "value": "product", "label": "GlowForm product page" },
+            { "value": "account", "label": "Customer account / login" },
+            { "value": "refund", "label": "Refund policy (Shopify)" },
+            { "value": "subscription", "label": "Subscription policy (Shopify)" },
+            { "value": "privacy", "label": "Privacy policy (Shopify)" },
+            { "value": "custom", "label": "Custom link" }
+          ],
+          "default": "custom"
+        },
+        { "type": "url", "id": "url", "label": "Custom link", "info": "Only used when \"Goes to\" is Custom link." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "GF Footer" }]
+}
+{% endschema %}

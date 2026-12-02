@@ -316,8 +316,8 @@
           "settings": {
             "title": "The gut-skin axis",
             "text": "<p>Your gut and your skin talk constantly. GlowForm adds apple pectin, a prebiotic fiber, so your protein shake supports your gut too.</p>",
-            "link": "",
-            "link_label": "Learn more"
+            "link": "/pages/learn",
+            "link_label": "Read the guide"
           }
         },
         "card_2": {
@@ -325,8 +325,8 @@
           "settings": {
             "title": "Why dairy and breakouts keep showing up together",
             "text": "<p>Dairy proteins (whey and casein) are among the most commonly cited dietary triggers for hormonal acne. Plant protein skips the dairy spike entirely.</p>",
-            "link": "",
-            "link_label": "Learn more"
+            "link": "/pages/learn",
+            "link_label": "Read the guide"
           }
         },
         "card_3": {
@@ -334,8 +334,8 @@
           "settings": {
             "title": "Complete protein, no compromise",
             "text": "<p>Fava bean isolate + YESTEIN™ fermented yeast deliver all 9 essential amino acids, 21g per serving, so you can recover and grow without whey.</p>",
-            "link": "",
-            "link_label": "Learn more"
+            "link": "/pages/learn",
+            "link_label": "Read the guide"
           }
         }
       },

@@ -306,7 +306,8 @@
         "tint": true,
         "eyebrow": "Learn",
         "heading": "Skin starts in the gut.",
-        "text": "<p>The short version of why GlowForm is built the way it is.</p>"
+        "text": "<p>The short version of why GlowForm is built the way it is.</p>",
+        "show_images": true
       }
     },
     "faq": {

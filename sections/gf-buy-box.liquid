@@ -89,13 +89,14 @@
             {%- endif -%}
           {%- endfor -%}
           {%- if image_count == 0 -%}
-            {%- assign fallback = 'gf-tub-front.webp,gf-tub-powder.webp,gf-tub-duo.webp' | split: ',' -%}
+            {%- assign fallback = 'gf-tub-front.webp,gf-tub-powder.webp,gf-tub-duo.webp,gf-lifestyle-counter.webp,gf-lifestyle-scoop.webp' | split: ',' -%}
             {%- for file in fallback -%}
               <figure class="gf-gallery__slide">
                 <img
                   src="{{ file | asset_url }}"
                   width="1400"
                   height="1400"
+                  style="object-fit:cover"
                   loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
                   alt="GlowForm Skin-Safe Protein, chocolate"
                 >

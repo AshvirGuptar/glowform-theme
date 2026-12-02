@@ -24,7 +24,7 @@
         "id": "gf_servings_per_tub",
         "label": "Servings per tub",
         "default": 24,
-        "info": "Used for the per-serving price on the quick shop cards."
+        "info": "Used for the per-serving price on the plan cards."
       },
       {
         "type": "header",

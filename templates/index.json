@@ -46,9 +46,9 @@
       "type": "gf-quick-shop",
       "settings": {
         "anchor": "shop",
-        "eyebrow": "Quick shop",
-        "heading": "Pick your glow. Add to cart.",
-        "text": "<p>No page-hopping. One click, you're done.</p>"
+        "eyebrow": "Choose your plan",
+        "heading": "Pick your glow.",
+        "text": "<p>Every plan ships with our 60-Day Glow Guarantee.</p>"
       }
     },
     "science": {
@@ -281,7 +281,7 @@
       "settings": {
         "anchor": "buy",
         "eyebrow": "",
-        "subtitle": "Chocolate · 21g plant protein · 29.4oz (833g)",
+        "subtitle": "Cocoa Bean · 21g plant protein · 29.4oz (833g)",
         "description": "<p>Finally, a protein you can take every day without your skin paying the price. Plant-based, dairy-free, sweetened only with stevia.</p>",
         "options_label": "Choose your plan",
         "button_label": "Add to Cart",
@@ -365,7 +365,7 @@
           "type": "question",
           "settings": {
             "question": "What does it taste like?",
-            "answer": "<p>Chocolate from a blend of Nidau Cocoa and Nightfall Black Cocoa. Rich, deep, not too sweet. Naturally sweetened with stevia, zero artificial sweeteners.</p>"
+            "answer": "<p>Our Cocoa Bean flavour is a blend of Nidau Cocoa and Nightfall Black Cocoa. Rich, deep, not too sweet. Naturally sweetened with stevia, zero artificial sweeteners.</p>"
           }
         },
         "question_4": {

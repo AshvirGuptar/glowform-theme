@@ -252,7 +252,7 @@
           render();
         }).observe(footer);
       }
-      // Sections that already have their own add-to-cart buttons (e.g. quick shop) hide the bar.
+      // Sections that already have their own add-to-cart buttons (e.g. plan cards) hide the bar.
       const blockerObserver = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => (entry.isIntersecting ? blockers.add(entry.target) : blockers.delete(entry.target)));

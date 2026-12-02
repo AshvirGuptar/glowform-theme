@@ -1,6 +1,6 @@
 {% doc %}
   Renders GlowForm's purchase options straight from Shopify product data, so the homepage
-  quick-shop cards and the product buy box always show the same live prices.
+  plan cards and the product buy box always show the same live prices.
 
   Offer model (configure in Admin):
     - Variant 1 (e.g. "1 Tub")  → "One-Time Purchase", plus "Subscribe & Save" when the variant
@@ -10,7 +10,7 @@
   Titles, descriptions and badges live in Theme settings → GlowForm offers.
 
   @param {product} product - The GlowForm product.
-  @param {string} style - 'cards' (quick shop) or 'radios' (buy box).
+  @param {string} style - 'cards' (plan cards) or 'radios' (buy box).
   @param {string} section_id - Used to namespace form IDs and the radio group.
   @param {string} [default_key] - Offer key to pre-select (radios only).
 {% enddoc %}

@@ -185,7 +185,7 @@
           <div class="gf-buy__desc"><p>{{ gf_product.description | strip_html | truncatewords: 40 }}</p></div>
         {%- endif -%}
 
-        <fieldset class="gf-options">
+        <fieldset class="gf-options" data-gf-hide-sticky>
           <legend>{{ section.settings.options_label | escape }}</legend>
           {%- render 'gf-offers',
             product: gf_product,
@@ -290,12 +290,12 @@
             {%- case block.type -%}
               {%- when 'accordion' -%}
                 <details class="gf-accordion" {{ block.shopify_attributes }}>
-                  <summary>{{ block.settings.title | escape }}</summary>
+                  <summary><span>{{ block.settings.title | escape }}</span><span class="gf-accordion__icon" aria-hidden="true"></span></summary>
                   <div class="gf-accordion__body">{{ block.settings.content }}</div>
                 </details>
               {%- when 'facts' -%}
                 <details class="gf-accordion" {{ block.shopify_attributes }}>
-                  <summary>{{ block.settings.title | escape }}</summary>
+                  <summary><span>{{ block.settings.title | escape }}</span><span class="gf-accordion__icon" aria-hidden="true"></span></summary>
                   <div class="gf-accordion__body">
                     <table class="gf-facts">
                       <caption>Supplement Facts</caption>

@@ -11,8 +11,9 @@ and may not be copied, modified, or distributed without written permission. This
 logo, icon, product photography, fonts configuration, copy, and every file whose name starts with
 `gf-`. "GlowForm" and the GlowForm logo are trademarks of GlowForm Inc.
 
-The bundled Cormorant Garamond font (`assets/gf-cormorant-garamond-italic-600.woff2`) is licensed
-separately under the [SIL Open Font License 1.1](https://openfontlicense.org).
+The bundled fonts DM Serif Display and Plus Jakarta Sans (`assets/gf-dm-serif-display-*.woff2`,
+`assets/gf-plus-jakarta-sans-var.woff2`) are licensed separately under the
+[SIL Open Font License 1.1](https://openfontlicense.org).
 
 ## 2. Dawn theme (Shopify)
 

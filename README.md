@@ -49,6 +49,39 @@ Shared pieces: `snippets/gf-offers.liquid` (purchase options), `snippets/gf-add-
 header CTA, gallery). All GlowForm files start with `gf-`, so Dawn's own files stay close to
 upstream.
 
+## Design tokens
+
+All styling lives in `assets/gf-base.css`. Every color is a token in its `:root` block; nothing
+else in the theme hard-codes a hex value.
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `--gf-background` | `#FFFFFF` | Page background |
+| `--gf-foreground` | `#0D1B2D` | Main text (deep navy ink) |
+| `--gf-primary` | `#6B9FD4` | Brand blue: buttons, links, badges, nav CTA |
+| `--gf-primary-foreground` | `#FFFFFF` | Text on blue |
+| `--gf-primary-deep` | `#1A588F` | Button hover, small blue text |
+| `--gf-secondary` | `#EFF6FD` | Pale blue panels, image frames |
+| `--gf-muted` / `--gf-muted-foreground` | `#F1F6FA` / `#5C646F` | Soft fills / secondary copy |
+| `--gf-accent` | `#DFF1FF` | Highlight fills |
+| `--gf-gold` | `#F0C040` | Subscribe & Save badge, selected plan, guarantee, stars |
+| `--gf-border` / `--gf-input` | `#DEE6EC` | Hairlines, steppers |
+| `--gf-ring` | `#6B9FD4` | Focus rings |
+| `--gf-destructive` | `#E62C2C` | Errors |
+
+**Type:** DM Serif Display (display, `ss01`) and Plus Jakarta Sans (body, 400–800), self-hosted.
+Hero H1 36 → 48 → 60 → 72px, leading 1.05 · H2 30 → 36px · body 16 → 18 → 20px · labels 10–11px
+uppercase, 0.15em tracking · buttons 12–16px semibold.
+**Shape:** radius 8 / 10 / 12 / 16 / 20 / 24 / 28px; buttons, badges and steppers are pills.
+**Layout:** containers 1152px (nav, hero, product, sticky bar) and 1024px (comparison); gutters
+16 → 24px; section padding 24 → 64 → 96px; breakpoints 640 / 768 / 1024.
+**Motion & layers:** marquee 60s; drawers and sticky bars 300ms; z-index header 40, sticky bar 50,
+cart backdrop 60, cart drawer 70. The sticky bar reserves its own height plus the safe-area inset.
+
+The only fixed colors outside the tokens are files that can't read CSS: the favicon and logo files
+(`gf-icon.svg`, `gf-logo.svg`), the browser `theme-color` meta tag, and Shopify's color-scheme
+settings (which the admin stores as hex and are set to the same values).
+
 ## Store setup
 
 1. **Product.** Create one product, *GlowForm Skin-Safe Protein*, with **three variants in this

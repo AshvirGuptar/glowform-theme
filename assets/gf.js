@@ -182,6 +182,14 @@
       const anchor = this.querySelector('[data-gf-actions]');
       if (!this.sticky || !anchor || !('IntersectionObserver' in window)) return;
       document.body.classList.add('gf-has-sticky');
+      // Reserve the bar's own height (+ its bottom offset) so it never covers page content.
+      const reserve = () => {
+        const bottom = parseFloat(getComputedStyle(this.sticky).bottom) || 0;
+        document.documentElement.style.setProperty('--gf-sticky-h', `${this.sticky.offsetHeight + bottom}px`);
+      };
+      reserve();
+      if ('ResizeObserver' in window) new ResizeObserver(reserve).observe(this.sticky);
+      window.addEventListener('resize', reserve, { passive: true });
       let actionsVisible = true;
       const footer = document.querySelector('.footer, .shopify-section-group-footer-group');
       let footerVisible = false;

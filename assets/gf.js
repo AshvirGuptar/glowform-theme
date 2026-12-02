@@ -304,7 +304,58 @@
     });
   }
 
+  /* ---------- Add to cart: sparkle burst from the button + halo on the cart icon ---------- */
+  function sparkle(origin) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (origin && origin.getBoundingClientRect) {
+      const r = origin.getBoundingClientRect();
+      const cx = r.left + r.width / 2;
+      const cy = r.top + r.height / 2;
+      [
+        [-38, -46],
+        [0, -62],
+        [40, -44],
+      ].forEach(([dx, dy], i) => {
+        const s = document.createElement('span');
+        s.className = 'gf-burst';
+        s.style.left = `${cx + (i - 1) * 18}px`;
+        s.style.top = `${cy}px`;
+        s.style.setProperty('--gf-dx', `${dx}px`);
+        s.style.setProperty('--gf-dy', `${dy}px`);
+        if (i !== 1) s.style.transform = 'scale(0.7)';
+        document.body.appendChild(s);
+        s.addEventListener('animationend', () => s.remove(), { once: true });
+      });
+    }
+    const cart = document.getElementById('cart-icon-bubble');
+    if (cart) {
+      cart.classList.remove('gf-cart-glow');
+      void cart.offsetWidth;
+      cart.classList.add('gf-cart-glow');
+      setTimeout(() => cart.classList.remove('gf-cart-glow'), 2000);
+    }
+  }
+  window.gfSparkle = sparkle;
+
+  function initSparkle() {
+    let lastButton = null;
+    document.addEventListener(
+      'submit',
+      (event) => {
+        if (event.target.closest('product-form')) lastButton = event.submitter || event.target.querySelector('[type="submit"]');
+      },
+      true
+    );
+    // Fire only once Shopify confirms the add (Dawn publishes cartUpdate on success).
+    if (typeof subscribe === 'function' && typeof PUB_SUB_EVENTS !== 'undefined') {
+      subscribe(PUB_SUB_EVENTS.cartUpdate, (event) => {
+        if (event && event.source === 'product-form') sparkle(lastButton);
+      });
+    }
+  }
+
   function init() {
+    initSparkle();
     initScrollState();
     initHeaderCta();
     initMenu();

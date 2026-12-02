@@ -69,7 +69,11 @@
       {%- endif -%}
     </div>
 
-    <div class="gf-hero__media">
+    <div class="gf-hero__media{% if section.settings.show_halo %} gf-hero__media--halo{% endif %}">
+      {%- if section.settings.show_halo -%}
+        <svg class="gf-halo gf-halo--back" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true" focusable="false"><ellipse cx="50" cy="10" rx="49" ry="8.5" vector-effect="non-scaling-stroke"/></svg>
+        <svg class="gf-halo-stars" viewBox="0 0 72 34" aria-hidden="true" focusable="false"><path d="M36 1l3.4 10.6L50 15l-10.6 3.4L36 29l-3.4-10.6L22 15l10.6-3.4z"/><path d="M62 13l1.9 5.1L69 20l-5.1 1.9L62 27l-1.9-5.1L55 20l5.1-1.9z"/><path d="M10 14l1.8 4.7 4.7 1.8-4.7 1.8L10 27l-1.8-4.7L3.5 20.5l4.7-1.8z"/></svg>
+      {%- endif -%}
       <div class="gf-media-card">
         {%- if section.settings.image != blank -%}
           {{
@@ -103,6 +107,9 @@
           >
         {%- endif -%}
       </div>
+      {%- if section.settings.show_halo -%}
+        <svg class="gf-halo gf-halo--front" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 10 A49 8.5 0 0 0 99 10" vector-effect="non-scaling-stroke"/></svg>
+      {%- endif -%}
       {%- if section.settings.float_title != blank -%}
         <div class="gf-hero__float">
           <span class="gf-hero__float-icon">{% render 'gf-icon', name: 'sparkle' %}</span>
@@ -179,6 +186,12 @@
       "label": "Quick Add label",
       "info": "Price is added automatically. Adds the default offer (Theme settings → GlowForm).",
       "default": "Quick Add"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_halo",
+      "label": "Show halo around the product image",
+      "default": true
     },
     {
       "type": "image_picker",

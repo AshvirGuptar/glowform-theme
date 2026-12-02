@@ -13,7 +13,8 @@
         "show_quick_add": true,
         "quick_add_label": "Quick Add",
         "float_title": "21g plant protein",
-        "float_text": "Fava bean + fermented yeast"
+        "float_text": "Fava bean + fermented yeast",
+        "show_halo": true
       }
     },
     "badges": {
@@ -123,7 +124,8 @@
         "heading": "The protein powder your skin actually wants.",
         "text": "<p>Most protein is formulated for the gym. GlowForm is formulated for the full picture, your muscles, your gut, and your skin.</p>",
         "button_label": "Shop GlowForm",
-        "button_link": "#buy"
+        "button_link": "#buy",
+        "topo": true
       }
     },
     "compare": {

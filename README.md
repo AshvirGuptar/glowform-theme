@@ -147,6 +147,12 @@ To preview against a store with live reload:
 npx @shopify/cli theme dev --store your-store.myshopify.com
 ```
 
+## Project docs
+
+- [`CLAUDE.md`](CLAUDE.md): rules and context for AI coding sessions, plus the development log
+- [`PLAN.md`](PLAN.md): roadmap and weekly deliverables
+- [`LOG.md`](LOG.md): learning / time log
+
 ## License
 
 GlowForm branding, imagery and `gf-` customizations are © GlowForm Inc, all rights reserved.

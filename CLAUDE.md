@@ -3,7 +3,8 @@
 GlowForm is a one-product DTC brand selling **Skin-Safe Protein**, a plant-based, dairy-free protein
 powder (Cocoa Bean flavour, 21g protein). This repo is its Shopify storefront theme, built on
 Shopify's Dawn 16.2.0 and optimized for one goal: **add to cart**. The homepage doubles as the
-product page. It is a TCSS 490 extra-credit artifact built with Claude Code.
+product page. It is a TCSS 490 extra-credit artifact built with Claude Code. **Scope:** the
+theme only, not a launched store; store setup is documented as future work in `PLAN.md`.
 
 - Roadmap and weekly deliverables: [`PLAN.md`](PLAN.md)
 - Human learning / time log: [`LOG.md`](LOG.md)
@@ -109,4 +110,4 @@ Add a row at the end of every session (newest at the bottom). Timestamps are loc
 | **2026-12-01 09:34PM** | Claude Code | Content pages + policies | Removed the FDA box (on the label instead), restored untouched photos. Added the Learn guide (`gf-article`, `page.learn.json`, Article + FAQPage JSON-LD), a clean `gf-footer` resolving store, account and policy URLs, styled Shopify policy pages, opened-returns copy and a "Deliver every" selling-plan picker. Prepared paste-ready policy HTML. PRs #5 and #6. |
 | **2026-12-01 09:48PM** | Claude Code | Label + brand details | Full Supplement Facts panel from the label (editable rows, % DV hidden behind a setting), customer-first guarantee copy, halo brand details (sparkle radio and bullets, halo-line backgrounds, GlowForm mark in the sticky bar, sparkle burst on confirmed add). Hero orbit tried and removed on feedback. PR #7. |
 | **2026-12-01 10:00PM** | Claude Code | Conversion: buy box as hero | Homepage now opens on the buy box (`hero_mode`: headline H1 over product, price, plans, Add to Cart); measured Add to Cart on load at 1280x720 and up, and via the sticky bar from load on phones. Renamed "Quick shop" to "Instant Add" and the flavour to Cocoa Bean. PR #8. |
-| **2026-12-03 05:52PM** | Claude Code | Documentation | Added `CLAUDE.md`, `PLAN.md` and `LOG.md` per the TCSS 490 documentation guide, using commit timestamps for the logs. |
+| **2026-12-03 06:00PM** | Claude Code | Documentation | Added `CLAUDE.md`, `PLAN.md` and `LOG.md` per the TCSS 490 documentation guide, using commit timestamps for the logs. Set the deadline (Dec 13, 2026, 11:59 PM Pacific) and scoped the project to the theme only; store launch steps moved to an out-of-scope list in `PLAN.md`. |
